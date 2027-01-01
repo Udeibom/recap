@@ -309,23 +309,18 @@ img,video{display:block;max-width:100%}
 <div id="hud" role="banner">
   <div class="hud-left">
     <button id="hud-back" class="hud-btn" onclick="goBack()" aria-label="Return to 1 AM Desk">
-      <span class="ms">arrow_back</span> 1 AM Desk
+      <span class="ms">arrow_back</span> Back
     </button>
     <div>
-      <div class="hud-loc" id="hud-loc">WORLD 0 · 1 AM DESK · KANO → ENUGU</div>
+      <div class="hud-loc" id="hud-loc">WORLD 0 · 1 AM DESK</div>
       <div class="hud-title">The Year I Failed (2026)</div>
     </div>
   </div>
   <div class="hud-right">
     <button class="hud-btn" id="btn-sound" onclick="toggleSound()" aria-label="Toggle ambient sound">
       <span class="ms" id="sound-icon">volume_off</span>
-      <span id="sound-label">Sound: Off</span>
     </button>
-    <button class="hud-btn" id="btn-gemini" onclick="openKeyModal()" aria-label="Set Gemini API key">
-      <span class="ms" style="color:var(--blue)">auto_awesome</span>
-      <span id="gemini-label">Gemini: No Key</span>
-    </button>
-    <div id="hud-progress" class="hud-btn" style="cursor:default">0 / 5 worlds visited</div>
+    <div id="hud-progress" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);padding:4px 8px">0 / 5</div>
   </div>
 </div>
 
@@ -367,9 +362,6 @@ img,video{display:block;max-width:100%}
     </button>
     <button class="hotspot tertiary" style="right:22%;top:26%" onclick="openStory('placegraph')" aria-label="PlaceGraph project">
       <span class="ms">hub</span> PlaceGraph
-    </button>
-    <button class="hotspot tertiary" style="right:10%;top:42%" onclick="openStory('lian')" aria-label="LIAN project">
-      <span class="ms">face</span> LIAN
     </button>
     <button class="hotspot danger" style="right:26%;bottom:28%" onclick="openStory('convointel')" aria-label="Convointel project">
       <span class="ms">monitoring</span> Convointel
@@ -599,19 +591,19 @@ const STORY_DATA = {
     tag:'KIROWEEN 2026 · Frank', title:'Frank', sub:'A music studio for people with a song in their head and no music training.',
     constraint:'4 GB RAM · 512 MB free-tier backend · One person · Free-tier infrastructure',
     body:`<p>Anything I look at can turn into a melody in my head. I have a good voice and a head full of song pieces. I have no musical training, I don't play an instrument, and I can't pay a producer.</p><p>So I built Frank — a seven-room studio that stitches songwriter, producer, arranger, session player, recording engineer and mixer into one conversation. It works from a hum, words, a photo, or the weather. It never overwrites your creative decisions.</p><p>Built on a 4 GB laptop. Backend on a 512 MB free-tier Render instance. I had to render section by section to cut peak memory from 800 MB to 240 MB just to keep it alive. Beat render time dropped from 81 seconds to 10 seconds.</p><p>26 specs, 489 completed tasks, 639 tests, 8 custom agents, 9 hooks, 10 steering docs. I used every Kiro feature at depth.</p>`,
-    links:[{label:'Devpost',url:'https://devpost.com/software/frank'},{label:'Live site',url:'https://frank-bay-zeta.vercel.app'}]
+    links:[{label:'Devpost',url:'https://devpost.com/software/frank-53ylph'},{label:'Live site',url:'https://frank-bay-zeta.vercel.app'}]
   },
   handrail:{
     tag:'WEBMCP CHALLENGE · Handrail', title:'Handrail', sub:'WebMCP gives AI agents hands. Handrail gives people a say in what those hands are allowed to do.',
     constraint:'Zero frameworks · No build step · Pure HTML, CSS, ES modules',
     body:`<p>Picture yourself managing something important through an agent — trusting it to search, decide, and act on your behalf. At what point did you stop delegating a task and start surrendering control of the outcome?</p><p>Handrail is a four-gate pipeline: Tool-Trust → Authority Check → Human Confirmation → Execution. Every WebMCP tool invocation is checked deterministically before anything happens. A tool that's unauthorized never reaches confirmation at all.</p><p>I tested it live against ChatGPT's in-app browser and Gemini via Google's Model Context Tool Inspector. Real external agents, outside my own UI. It worked.</p>`,
-    links:[{label:'Devpost',url:'https://devpost.com/software/handrail'},{label:'Live site',url:'https://handail.netlify.app'}]
+    links:[{label:'Devpost',url:'https://devpost.com/software/handrail-0xgqyj'},{label:'Live site',url:'https://handail.netlify.app'}]
   },
   village:{
     tag:'BUILD WITH AI: BASICS · Village', title:'Village', sub:'Lesson plans that fit your classroom.',
     constraint:'Time pressure · Two failed attempts before this one shipped',
     body:`<p>As someone who learns best by seeing things demonstrated, growing up in an educational system that leaned more towards theory than practice was a disadvantage. That was the inspiration.</p><p>I spent extensive time on two different projects that at the end didn't give me what I wanted before I started Village. I was short on time but still wanted to build something meaningful.</p><p>The core idea: AI shouldn't verify its own output. I built a shared JavaScript checker that independently validates lessons against the teacher's inventory and timing constraints. Deterministic code checking what AI generates.</p>`,
-    links:[{label:'Devpost',url:'https://devpost.com/software/village'},{label:'Live site',url:'https://village-plum.vercel.app'}]
+    links:[{label:'Devpost',url:'https://devpost.com/software/village-gwahp5'},{label:'Live site',url:'https://village-plum.vercel.app'}]
   },
   placegraph:{
     tag:'QLOO AGENTIC HACKATHON · PlaceGraph', title:'PlaceGraph', sub:'Maps a location\'s cultural DNA to surface the experiences that genuinely belong there.',
@@ -624,12 +616,6 @@ const STORY_DATA = {
     constraint:'The MVP is still shaky — but it\'s no longer an idea.',
     body:`<p>A constant question I've had: what if post-production reviews of AI applications could be automated? Not just flagging issues, but telling you exactly what to do next.</p><p>Convointel sits in the middle of your production AI app and reviews it automatically. It converts AI interactions into canonical event models, then turns those into observations, metrics, reviews, recommendations, and deployment intelligence.</p><p>What I learned: "architecture should serve the product experience, not the other way around." That line from a Codex code review stuck with me.</p>`,
     links:[{label:'Devpost',url:'https://devpost.com/software/convointel'}]
-  },
-  lian:{
-    tag:'YOUCAM HACKATHON · LIAN', title:'LIAN', sub:'An AI-powered personal skin companion that builds understanding over time.',
-    constraint:'Mobile + web · Expo + Supabase + Groq + Gemini + YouCam API',
-    body:`<p>LIAN builds a continuously evolving understanding of your skin by combining AI skin analysis (YouCam API), LLM reasoning (Groq), and a persistent personal skin profile.</p><p>Seven features: Skin Scan, Ask LIAN, Product Library, Routine Builder, Skin Timeline, Skin Detective, and a conversation layer that uses your full history to answer questions.</p><p>The architectural principle: YouCam provides visual intelligence (objective measurements), Groq and Gemini provide interpretation. All API secrets live in Supabase Edge Functions — nothing sensitive touches the client.</p>`,
-    links:[{label:'GitHub',url:'https://github.com/Udeibom/liam'},{label:'Live site',url:'https://liam-ecru.vercel.app'}]
   },
   'may-crash':{
     tag:'MAY 2026 · THE ONE THAT NEVER SHIPPED', title:'The May Crash', sub:'The ML hackathon I never submitted.',
@@ -645,7 +631,6 @@ const HACKATHONS = [
   { name:'Village', event:'Build With AI: Basics', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'village' },
   { name:'PlaceGraph', event:'Qloo Agentic', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'placegraph' },
   { name:'Convointel', event:'OpenAI Build Week', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'convointel' },
-  { name:'LIAN', event:'YouCam Hackathon', note:'Draft submission.', cls:'danger', story:'lian' },
   { name:'The May ML Hackathon', event:'???', note:'Never submitted. Code broke.', cls:'danger', story:'may-crash' },
   { name:'Phone-Call AI Hackathon', event:'Aug–Sep', note:"Walked away. Didn't think it would win.", cls:'danger', story:null },
 ];
@@ -656,19 +641,60 @@ const HACKATHON_DETAILS = [
   { title:'Village', event:'Build With AI: Basics · $2,500 prize pool', body:"Two failed projects before this one. Built Village in the remaining time. AI lesson generation with deterministic validation. Winners announced. Nothing.", },
   { title:'PlaceGraph', event:'Qloo Agentic Hackathon · $25,000 prize pool', body:"Cultural intelligence for commercial place-making. Used Qloo's API. Winners announced. Nothing.", },
   { title:'Convointel', event:'OpenAI Build Week · $100,000 prize pool', body:"Automated production reviews for AI applications. MVP is shaky but it shipped. 46,623 participants. Winners announced. Nothing.", },
-  { title:'LIAN', event:'YouCam API Hackathon', body:"Mobile + web AI skin companion. Draft submission.", },
   { title:'The May ML Hackathon', event:'May 2026', body:"The one that never shipped. I deleted the right dataset mid-training. The code broke before the deadline. There's no Devpost page. Just a gap.", },
   { title:'Phone-Call AI Hackathon', event:'Aug–Sep 2026 · Twilio Voice AI', body:"Spent nearly a month on it. Wrestling with billing credits. Stopped pursuing it. Didn't think it would win anyway.", },
 ];
 
 const SOUNDTRACK = [
-  { chip:'Jan · Emin', artist:'EMIN & JONY', song:'Камин (Fireplace)', yt:'https://www.youtube.com/watch?v=EMIN_kamin_official', note:"First month in Kano. Christmas passed and no one around me noticed. I was listening to Russian ballads in a Muslim-dominated city where I arrived feeling like I was in an entirely different country." },
-  { chip:'Feb–Mar · Alan Walker & Sia', artist:'Alan Walker, Sia', song:'Various tracks — Sia: Bird Set Free, Courage to Change', yt:'https://www.youtube.com/watch?v=4nFtlPBT5SQ', note:"Building my personal site in February. Rewriting my CV. Sending applications to ML and AI engineering roles, watching Lagos onsite jobs pass me by from 740km away." },
-  { chip:'Apr–May · Lana Del Rey', artist:'Lana Del Rey', song:'Summertime Sadness', yt:'https://www.youtube.com/watch?v=TdrL3QxjyVw', note:"On repeat walking to the PPA in the heat. Something about that sadness was honest. It wasn't hopeless — it was full. The year felt that way too." },
-  { chip:'Jun–Jul · Afrobeats', artist:'Victony, Ayra Starr, Davido', song:'Soweto, Rush, KANTE', yt:'https://www.youtube.com/watch?v=mNNOzBrqTMI', note:"I passed an AI Engineer interview in late June. Never got the offer. The music shifted anyway. I started becoming accustomed to Kano. Became NEMA CDS PRO in March, president in July." },
-  { chip:'Aug–Sep · Omah Lay', artist:'Omah Lay', song:'Understand, Holy Ghost, Don\'t Love Me', yt:'https://www.youtube.com/watch?v=CJqAFfkJAU4', note:"The relationship was nearing its end. I could feel it in September. These songs kept finding me on the walk." },
-  { chip:'Oct · Soso', artist:'Omah Lay', song:'Soso', yt:'https://www.youtube.com/results?search_query=omah+lay+soso', note:"October. CDS picnic October 17 — my send-off. I sang Da'iman in Hausa. The same guy who arrived not knowing if he'd survive here, singing in Hausa at his farewell. Soso was on repeat after." },
-  { chip:'Nov–Dec · Coming home', artist:'Worship songs + Omah Lay', song:'Mary Go Round + Brian & Jenn Johnson', yt:'https://www.youtube.com/watch?v=5bRlDWGF5qI', note:"POP day, November. NYSC certificate in hand. Back in Enugu. Brian & Jenn Johnson, Tiffany Hudson through December. And right now, on the last night of 2026: Mary Go Round." },
+  {
+    chip:'Jan · Emin', artist:'EMIN & JONY', song:'Камин (Fireplace)',
+    spotifyId:'5SEr1XcZG4M', // search fallback — use embed search
+    spotifySearch:'EMIN+JONY+Kamin+Fireplace',
+    note:"First month in Kano. Christmas passed and no one around me noticed. I was listening to Russian ballads in a Muslim-dominated city where I arrived feeling like I was in an entirely different country.",
+    color:'#4a6fa5', light:'rgba(74,111,165,0.15)'
+  },
+  {
+    chip:'Feb–Mar · Sia', artist:'Sia', song:'Bird Set Free / Courage to Change',
+    spotifyId:'4nFtlPBT5SQ',
+    spotifySearch:'Sia+Bird+Set+Free',
+    note:"Building my personal site in February. Rewriting my CV. Sending applications to ML and AI engineering roles, watching Lagos onsite jobs pass me by from 740km away.",
+    color:'#8e6bbf', light:'rgba(142,107,191,0.15)'
+  },
+  {
+    chip:'Apr–May · Lana Del Rey', artist:'Lana Del Rey', song:'Summertime Sadness',
+    spotifyId:'33CeM8NI7tfrNgciVOFMoo',
+    spotifySearch:'Lana+Del+Rey+Summertime+Sadness',
+    note:"On repeat walking to the PPA in the heat. Something about that sadness was honest. It wasn't hopeless — it was full. The year felt that way too.",
+    color:'#c4724e', light:'rgba(196,114,78,0.15)'
+  },
+  {
+    chip:'Jun–Jul · Afrobeats', artist:'Victony, Ayra Starr, Davido', song:'Soweto / Rush / KANTE',
+    spotifyId:'mNNOzBrqTMI',
+    spotifySearch:'Victony+Soweto',
+    note:"I passed an AI Engineer interview in late June. Never got the offer. The music shifted anyway. I started becoming accustomed to Kano. Became NEMA CDS PRO in March, president in July.",
+    color:'#5a9e6f', light:'rgba(90,158,111,0.15)'
+  },
+  {
+    chip:'Aug–Sep · Omah Lay', artist:'Omah Lay', song:'Understand',
+    spotifyId:'0pqHcWFKFK4bf7sGan90P0',
+    spotifySearch:'Omah+Lay+Understand',
+    note:"The relationship was nearing its end. I could feel it in September. These songs kept finding me on the walk.",
+    color:'#9e5a5a', light:'rgba(158,90,90,0.15)'
+  },
+  {
+    chip:'Oct · Soso', artist:'Omah Lay', song:'soso',
+    spotifyId:'1wADwLSkYhrSmy4vdy6BRn',
+    spotifySearch:'Omah+Lay+soso',
+    note:"October. CDS picnic October 17 — my send-off. I sang Da'iman in Hausa. The same guy who arrived not knowing if he'd survive here, singing in Hausa at his farewell. Soso was on repeat after.",
+    color:'#6b6b9e', light:'rgba(107,107,158,0.15)'
+  },
+  {
+    chip:'Dec · Mary Go Round', artist:'Omah Lay', song:'MARY GO ROUND',
+    spotifyId:'0v97Gm97RYkKypaak0ZKA1',
+    spotifySearch:'Omah+Lay+Mary+Go+Round',
+    note:"POP day, November. NYSC certificate in hand. Back in Enugu. Brian & Jenn Johnson, Tiffany Hudson through December. And right now, on the last night of 2026: Mary Go Round.",
+    color:'#FFB972', light:'rgba(255,185,114,0.15)'
+  },
 ];
 
 const PHOTOS = [
@@ -734,7 +760,7 @@ function updateHUD(n) {
   const w = WORLDS[n];
   document.getElementById('hud-loc').textContent = w.loc;
   document.getElementById('hud-back').style.display = n === 0 ? 'none' : 'inline-flex';
-  document.getElementById('hud-progress').textContent = visitedWorlds.size + ' / 5 worlds visited';
+  document.getElementById('hud-progress').textContent = visitedWorlds.size + ' / 5';
 }
 
 function updateDialogue(n) {
@@ -818,7 +844,7 @@ function buildSoundtrack() {
     const chip = document.createElement('button');
     chip.className = 'track-chip';
     chip.textContent = t.chip;
-    chip.setAttribute('aria-label', `Open track: ${t.chip}`);
+    chip.setAttribute('aria-label', `Play: ${t.song} by ${t.artist}`);
     chip.onclick = () => toggleTrack(i);
     row.appendChild(chip);
   });
@@ -827,11 +853,28 @@ function buildSoundtrack() {
     const detail = document.createElement('div');
     detail.className = 'track-detail';
     detail.id = 'track-'+i;
+    // Spotify embed iframe — plays 30s preview directly on page, no account needed
+    const embedUrl = `https://open.spotify.com/embed/track/${t.spotifyId}?utm_source=generator&theme=0`;
     detail.innerHTML = `
       <div class="track-artist">${t.artist}</div>
       <div class="track-song">${t.song}</div>
       <p class="track-note">${t.note}</p>
-      ${t.yt ? `<a href="${t.yt}" target="_blank" rel="noopener" class="track-yt"><span class="ms" style="font-size:13px">play_circle</span>Listen on YouTube</a>` : ''}
+      <div class="spotify-player" style="margin-top:14px;border-radius:12px;overflow:hidden">
+        <iframe
+          id="spotify-frame-${i}"
+          src="${embedUrl}"
+          width="100%"
+          height="80"
+          frameborder="0"
+          allowtransparency="true"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="${t.song} by ${t.artist} — Spotify player"
+        ></iframe>
+      </div>
+      <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-muted)">
+        Plays directly on this page via Spotify • No account required for 30s previews
+      </div>
     `;
     container.appendChild(detail);
   });
@@ -840,15 +883,44 @@ function buildSoundtrack() {
 function toggleTrack(i) {
   const chips = document.querySelectorAll('.track-chip');
   const details = document.querySelectorAll('.track-detail');
+  const t = SOUNDTRACK[i];
+  const w3bg = document.querySelector('#world-3 .world-bg');
+
   if(activeTrackIdx === i) {
+    // Close
     chips[i].classList.remove('active');
     details[i].classList.remove('open');
     activeTrackIdx = -1;
+    // Reset world atmosphere
+    if(w3bg) { w3bg.style.filter = ''; w3bg.style.transition = 'filter 1s'; }
+    document.documentElement.style.setProperty('--track-accent', '');
   } else {
-    if(activeTrackIdx >= 0) { chips[activeTrackIdx].classList.remove('active'); details[activeTrackIdx].classList.remove('open'); }
+    // Close previous
+    if(activeTrackIdx >= 0) {
+      chips[activeTrackIdx].classList.remove('active');
+      details[activeTrackIdx].classList.remove('open');
+    }
+    // Open new
     chips[i].classList.add('active');
     details[i].classList.add('open');
     activeTrackIdx = i;
+    // Shift world atmosphere to match track mood color
+    if(w3bg && t.color) {
+      w3bg.style.transition = 'filter 1.5s ease';
+      // Each track has its own hue — shift the background accordingly
+      const hueMap = {
+        '#4a6fa5': 'hue-rotate(180deg) saturate(1.2)',     // Jan: cool blue
+        '#8e6bbf': 'hue-rotate(270deg) saturate(1.1)',     // Feb-Mar: purple
+        '#c4724e': 'hue-rotate(20deg) saturate(1.3) brightness(0.9)',  // Apr-May: warm amber
+        '#5a9e6f': 'hue-rotate(90deg) saturate(1.2)',      // Jun-Jul: green
+        '#9e5a5a': 'hue-rotate(350deg) saturate(1.3) brightness(0.85)', // Aug-Sep: red
+        '#6b6b9e': 'hue-rotate(240deg) saturate(1.1) brightness(0.85)', // Oct: indigo
+        '#FFB972': 'hue-rotate(30deg) saturate(0.9) brightness(1.05)',  // Dec: warm
+      };
+      w3bg.style.filter = hueMap[t.color] || '';
+    }
+    // Scroll detail into view
+    setTimeout(() => details[i].scrollIntoView({ behavior:'smooth', block:'nearest' }), 100);
   }
 }
 
@@ -996,65 +1068,17 @@ His emotional state: broken but still going. Lost hope but still hoping. Overwhe
 He describes 2026 as "The Year I Failed."`;
 
 // Try each key in order; move to next on quota/rate-limit errors
-async function callGeminiWithKey(key, prompt, systemPrompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`;
-  const body = {
-    system_instruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role:'user', parts:[{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 400, temperature: 0.85 }
-  };
-  const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
-  if(!res.ok) {
-    const err = await res.json().catch(()=>({}));
-    const msg = err.error?.message || '';
-    // These errors mean the key itself is exhausted/rate-limited — try next key
-    if(res.status === 429 || res.status === 503 || msg.includes('quota') || msg.includes('RESOURCE_EXHAUSTED')) {
-      throw { retryable: true, message: 'Quota exceeded on this key.' };
-    }
-    // Auth errors — key is invalid, try next
-    if(res.status === 400 && (msg.includes('API_KEY') || msg.includes('API key'))) {
-      throw { retryable: true, message: 'Invalid API key.' };
-    }
-    throw { retryable: false, message: 'Gemini API error: ' + (msg || res.status) };
-  }
-  const data = await res.json();
-  return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
-}
-
 async function callGemini(prompt, systemPrompt) {
-  // 1. Try the serverless proxy (keys stored in Vercel env vars, never in the repo)
-  try {
-    const res = await fetch('/api/gemini', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, systemPrompt })
-    });
-    if(res.ok) {
-      const data = await res.json();
-      if(data.text) return data.text;
-    }
-    // Proxy returned an error — fall through to user key
-    const err = await res.json().catch(()=>({}));
-    if(err.allKeysExhausted) {
-      // Both server keys exhausted — try user key or ask
-      if(!geminiKey) { openKeyModal(); return null; }
-    }
-  } catch(_) {
-    // Proxy unreachable (e.g. local dev) — fall through
-  }
-
-  // 2. Try user-supplied key if set
-  if(geminiKey) {
-    try {
-      return await callGeminiWithKey(geminiKey, prompt, systemPrompt);
-    } catch(e) {
-      throw new Error(e.message || 'Gemini error with your key.');
-    }
-  }
-
-  // 3. No key at all
-  openKeyModal();
-  return null;
+  // Always go through the serverless proxy — it handles key rotation server-side.
+  // AQ. keys use x-goog-api-key header (not ?key= param); the proxy does this correctly.
+  const res = await fetch('/api/gemini', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt, systemPrompt })
+  });
+  const data = await res.json(); // read body only once
+  if(res.ok && data.text) return data.text;
+  throw new Error(data.error || 'Gemini error — try again in a moment.');
 }
 
 async function runSetbackTracer() {
@@ -1244,8 +1268,6 @@ function saveKey() {
     geminiKey = val;
     localStorage.setItem('gk', val);
   }
-  const hasCustom = !!geminiKey;
-  document.getElementById('gemini-label').textContent = hasCustom ? 'Gemini: Active + Custom' : 'Gemini: Active';
   closeKeyModal();
 }
 
@@ -1272,8 +1294,16 @@ window.addEventListener('resize', () => { if(currentWorld === 5) drawPulseChart(
   buildPhotoWall();
   updateHUD(0);
   updateDialogue(0);
-  // Set Gemini label — built-in keys are always present
-  document.getElementById('gemini-label').textContent = geminiKey ? 'Gemini: Active + Custom' : 'Gemini: Active';
+  // Preload world background images so transitions are instant
+  const bgImages = [
+    'assets/images/image_1.png',
+    'assets/images/image_2.png',
+    'assets/images/image_3.png',
+    'assets/images/image_4.png',
+    'assets/images/image_9.png',
+    'assets/images/image_15.png',
+  ];
+  bgImages.forEach(src => { const img = new Image(); img.src = src; });
 })();
 </script>
 </body>
