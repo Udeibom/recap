@@ -42,7 +42,7 @@ export default async function handler(req, res) {
   const geminiBody = {
     system_instruction: { parts: [{ text: systemPrompt }] },
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { maxOutputTokens: 500, temperature: 0.85 },
+    generationConfig: { maxOutputTokens: 1024, temperature: 0.85 },
   };
 
   const keys = [

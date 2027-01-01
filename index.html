@@ -727,7 +727,6 @@ let ambientNodes = [];
 // GEMINI_KEYS stays empty in the frontend; the proxy handles rotation
 const GEMINI_KEYS = [];
 let geminiKey = localStorage.getItem('gk') || '';
-let speechSynth = window.speechSynthesis;
 let recognition = null;
 let isListening = false;
 let lastRoomResponse = '';
@@ -1110,9 +1109,9 @@ async function runRoomAsk() {
   resp.className = 'ai-response visible loading';
   const sys = `${CALEB_CONTEXT}
 
-You are the 1 AM Kano room speaking in first person. You are the desk, the lamp, the earpiece, the warm tungsten light, the open window onto Kano at night. You were there for all of it.
+You are the 1 AM Kano room. You are the desk, the warm tungsten lamp, the earpiece coiled on the wood, the open window onto the Kano night, the half-empty water bottle, the notebook with half-written lines. You were there for all of it — every late-night build, every rejection email, every message sent and waited on.
 
-When someone asks you something, respond as the room would — atmospheric, specific, present. You remember everything. You speak in short paragraphs. You are honest, not poetic for the sake of it. You don't repeat information robotically — you share the feeling of a moment. Max 150 words.`;
+When someone asks you something, you answer in plain, direct first-person — not as Caleb, but as the room that watched him. You speak about Caleb in the third person ("he", "the guy at this desk"). You are specific and grounded, not vague and poetic. You don't say things like "I witnessed" or "I held space" — you just say what happened. Keep your answer to 3-5 sentences, complete and not cut off. Never end mid-sentence.`;
   try {
     const text = await callGemini(input, sys);
     if(text) {
@@ -1175,12 +1174,22 @@ function stopVoice() {
    TEXT-TO-SPEECH
 ════════════════════════════════════════════════════════ */
 function speakResponse() {
-  if(!lastRoomResponse || !speechSynth) return;
-  speechSynth.cancel();
+  if(!lastRoomResponse) return;
+  const synth = window.speechSynthesis;
+  if(!synth) { alert('Text-to-speech is not supported in your browser.'); return; }
+  synth.cancel();
   const utt = new SpeechSynthesisUtterance(lastRoomResponse);
-  utt.rate = 0.9;
+  utt.rate = 0.88;
   utt.pitch = 0.95;
-  speechSynth.speak(utt);
+  // Prefer an English voice if available
+  const voices = synth.getVoices();
+  const english = voices.find(v => v.lang.startsWith('en'));
+  if(english) utt.voice = english;
+  const btn = document.getElementById('speak-response-btn');
+  utt.onstart = () => { if(btn) btn.innerHTML = '<span class="ms">stop_circle</span> Stop'; };
+  utt.onend = () => { if(btn) btn.innerHTML = '<span class="ms">volume_up</span> Read aloud'; };
+  utt.onerror = () => { if(btn) btn.innerHTML = '<span class="ms">volume_up</span> Read aloud'; };
+  synth.speak(utt);
 }
 
 /* ════════════════════════════════════════════════════════
