@@ -6,7 +6,7 @@ const QUOTA_STATUSES = new Set([429, 503]);
 const QUOTA_MESSAGES = ['quota', 'RESOURCE_EXHAUSTED', 'rateLimitExceeded', 'RATE_LIMIT'];
 
 async function tryKey(key, body) {
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
   const res = await fetch(url, {
     method: 'POST',
     headers: {
