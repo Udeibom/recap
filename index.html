@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Year I Failed (2026) — Caleb Udeibom</title>
+<meta name="description" content="An interactive archive of my 2026. Zero hackathon wins. Zero ML offers. Still swinging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0e0b08;color:#e9e1dc;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea{font-family:inherit}
+img,video{display:block;max-width:100%}
+
+/* ─── CSS Variables ────────────────────────────── */
+:root{
+  --amber:#FFB972;--amber-dim:#E89B48;--amber-dark:#8B5000;
+  --green:#BACCA9;--green-dim:#3E4E32;
+  --blue:#74D2FE;--blue-dim:#003547;
+  --red:#FFB4AB;--red-dark:#690005;
+  --bg:#0e0b08;--bg-low:#100e0b;--bg-mid:#1a1714;--bg-high:#221f1c;
+  --bg-raised:#2d2926;--bg-top:#383431;
+  --text:#e9e1dc;--text-dim:#d7c3b2;--text-muted:#a08d7e;
+  --border:#524437;--border-dim:#3a2e25;
+  --serif:'Instrument Serif',serif;
+  --sans:'Instrument Sans',sans-serif;
+  --mono:'Source Code Pro',monospace;
+  --radius:8px;--radius-lg:16px;--radius-full:9999px;
+  --ease-enter:cubic-bezier(0.2,0,0,1);
+  --ease-exit:cubic-bezier(0.3,0,1,1);
+}
+
+/* ─── HUD (always on top) ───────────────────────── */
+#hud{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(14,11,8,0.92);
+  border-bottom:1px solid var(--border-dim);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  padding:8px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  flex-wrap:wrap;
+}
+.hud-left{display:flex;align-items:center;gap:12px}
+.hud-title{font-family:var(--serif);font-size:clamp(14px,2vw,20px);color:var(--text)}
+.hud-loc{font-family:var(--mono);font-size:11px;color:var(--amber);letter-spacing:0.5px;line-height:1.3}
+.hud-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hud-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:var(--radius-full);
+  border:1px solid var(--border);background:var(--bg-high);
+  font-family:var(--mono);font-size:11px;color:var(--text-dim);
+  transition:border-color 0.12s,color 0.12s;white-space:nowrap;
+}
+.hud-btn:hover{border-color:var(--amber);color:var(--amber)}
+.hud-btn .ms{font-size:14px;font-family:'Material Symbols Outlined';font-weight:300;line-height:1}
+#hud-back{display:none}
+#hud-progress{padding:4px 10px;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--bg-high);font-family:var(--mono);font-size:11px;color:var(--text-muted)}
+
+/* ─── World Container ───────────────────────────── */
+.world{
+  position:fixed;inset:0;z-index:10;
+  display:none;flex-direction:column;
+}
+.world.active{display:flex}
+.world-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  background-repeat:no-repeat;
+  transition:opacity 0.4s var(--ease-enter);
+}
+.world-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,11,8,0.85) 0%,rgba(14,11,8,0.1) 50%,transparent 100%);
+  pointer-events:none;
+}
+/* scene sits below the HUD (48px) and above the dialogue bar (72px) */
+.world-scene{position:absolute;top:48px;left:0;right:0;bottom:72px;z-index:2}
+
+/* ─── World Enter Animation ─────────────────────── */
+@keyframes worldEnter{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+.world.active .world-bg{animation:worldEnter 0.5s var(--ease-enter) both}
+.world.active .world-scene{animation:worldEnter 0.4s var(--ease-enter) 0.1s both}
+
+/* ─── Hotspot Buttons ───────────────────────────── */
+.hotspot{
+  position:absolute;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:var(--radius-full);
+  border:1px solid var(--amber);background:rgba(14,11,8,0.88);
+  font-family:var(--mono);font-size:12px;color:var(--amber);
+  transition:transform 0.15s,border-color 0.15s,background 0.15s;
+  backdrop-filter:blur(8px);box-shadow:0 4px 24px rgba(0,0,0,0.5);
+  z-index:20;
+}
+.hotspot:hover{transform:scale(1.08);background:rgba(255,185,114,0.15)}
+.hotspot.secondary{border-color:var(--green);color:var(--green)}
+.hotspot.secondary:hover{background:rgba(186,204,169,0.12)}
+.hotspot.tertiary{border-color:var(--blue);color:var(--blue)}
+.hotspot.tertiary:hover{background:rgba(116,210,254,0.12)}
+.hotspot.danger{border-color:var(--red);color:var(--red)}
+.hotspot.danger:hover{background:rgba(255,180,171,0.12)}
+.hotspot .ms{font-size:15px;font-family:'Material Symbols Outlined';font-weight:300;line-height:1}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,185,114,0.4)}50%{box-shadow:0 0 0 8px rgba(255,185,114,0)}}
+.hotspot.pulse{animation:pulse 2.5s ease-in-out infinite}
+
+/* ─── Dialogue Bar ──────────────────────────────── */
+#dialogue-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;
+  background:rgba(14,11,8,0.94);border-top:1px solid var(--border-dim);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:12px 20px;min-height:72px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;
+}
+.dialogue-text{font-size:14px;color:var(--text-dim);line-height:1.6;max-width:680px}
+.dialogue-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.btn-primary{padding:6px 16px;border-radius:var(--radius);background:var(--amber);color:var(--amber-dark);font-size:12px;font-weight:600;font-family:var(--mono);transition:opacity 0.12s}
+.btn-primary:hover{opacity:0.88}
+.btn-ghost{padding:6px 14px;border-radius:var(--radius);border:1px solid var(--border);color:var(--text-dim);font-size:12px;font-family:var(--mono);transition:border-color 0.12s,color 0.12s}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+.btn-ghost.green{border-color:var(--green-dim);color:var(--green)}
+.btn-ghost.green:hover{border-color:var(--green)}
+.btn-ghost.blue{border-color:var(--blue-dim);color:var(--blue)}
+.btn-ghost.blue:hover{border-color:var(--blue)}
+.btn-ghost.red{border-color:#693030;color:var(--red)}
+.btn-ghost.red:hover{border-color:var(--red)}
+
+/* ─── Overlay (story panels, lightbox, modals) ──── */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(10,8,6,0.88);
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:16px;
+}
+.overlay.open{display:flex}
+@keyframes panelUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.overlay-panel{
+  background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius-lg);
+  max-width:620px;width:100%;max-height:88vh;overflow-y:auto;
+  padding:28px;position:relative;
+  animation:panelUp 0.3s var(--ease-enter) both;
+}
+.overlay-close{
+  position:absolute;top:16px;right:16px;width:32px;height:32px;
+  border-radius:50%;border:1px solid var(--border);background:var(--bg-high);
+  display:flex;align-items:center;justify-content:center;color:var(--text-muted);
+  transition:border-color 0.12s,color 0.12s;
+}
+.overlay-close:hover{border-color:var(--amber);color:var(--amber)}
+.overlay-tag{font-family:var(--mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.overlay-title{font-family:var(--serif);font-size:clamp(22px,4vw,32px);color:var(--text);margin-bottom:4px;line-height:1.2}
+.overlay-sub{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:16px}
+.overlay-body{font-size:14px;color:var(--text-dim);line-height:1.75}
+.overlay-body p+p{margin-top:12px}
+.overlay-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border-dim)}
+.overlay-link{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:var(--radius-full);border:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text-dim);text-decoration:none;transition:border-color 0.12s,color 0.12s}
+.overlay-link:hover{border-color:var(--amber);color:var(--amber)}
+.overlay-divider{height:1px;background:var(--border-dim);margin:16px 0}
+
+/* ─── Gemini / AI input areas ───────────────────── */
+.ai-input-area{margin-top:20px;padding-top:16px;border-top:1px solid var(--border-dim)}
+.ai-input-label{font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.ai-input-label .ms{font-size:14px;color:var(--blue)}
+.ai-input-row{display:flex;gap:8px;align-items:flex-end}
+.ai-textarea{flex:1;background:var(--bg-low);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text);resize:none;min-height:44px;max-height:120px;line-height:1.5;transition:border-color 0.12s;overflow-y:auto}
+.ai-textarea:focus{outline:none;border-color:var(--blue)}
+.ai-textarea::placeholder{color:var(--text-muted)}
+.ai-submit{padding:10px 16px;border-radius:var(--radius);background:var(--blue);color:var(--blue-dim);font-size:12px;font-family:var(--mono);font-weight:600;white-space:nowrap;transition:opacity 0.12s;flex-shrink:0}
+.ai-submit:hover{opacity:0.88}
+.ai-submit:disabled{opacity:0.4;cursor:not-allowed}
+.ai-response{margin-top:14px;padding:14px;border-radius:var(--radius);background:var(--bg-low);border:1px solid var(--border-dim);font-size:13px;color:var(--text-dim);line-height:1.75;display:none}
+.ai-response.visible{display:block}
+.ai-response.loading{color:var(--text-muted);font-family:var(--mono);font-size:12px}
+
+/* ─── Voice button ──────────────────────────────── */
+.voice-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:var(--radius-full);
+  border:1px solid var(--blue-dim);background:rgba(116,210,254,0.08);
+  font-family:var(--mono);font-size:12px;color:var(--blue);
+  transition:all 0.15s;
+}
+.voice-btn:hover{border-color:var(--blue);background:rgba(116,210,254,0.15)}
+.voice-btn.listening{border-color:var(--red);color:var(--red);background:rgba(255,180,171,0.12);animation:pulse 1.2s infinite}
+.voice-btn .ms{font-size:16px}
+
+/* ─── Soundtrack chips ──────────────────────────── */
+.soundtrack-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.track-chip{
+  padding:5px 12px;border-radius:var(--radius-full);
+  border:1px solid var(--border);background:var(--bg-high);
+  font-family:var(--mono);font-size:11px;color:var(--text-muted);
+  transition:border-color 0.12s,color 0.12s,background 0.12s;cursor:pointer;
+}
+.track-chip:hover,.track-chip.active{border-color:var(--green);color:var(--green);background:rgba(186,204,169,0.1)}
+.track-detail{
+  display:none;margin-top:12px;padding:14px;
+  border-radius:var(--radius);background:var(--bg-low);
+  border:1px solid var(--border-dim);border-left:3px solid var(--green);
+}
+.track-detail.open{display:block}
+.track-artist{font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px}
+.track-song{font-family:var(--serif);font-size:18px;color:var(--text);margin-bottom:8px}
+.track-note{font-size:13px;color:var(--text-dim);line-height:1.65}
+.track-yt{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text-muted);text-decoration:none;border:1px solid var(--border-dim);padding:3px 10px;border-radius:var(--radius-full);transition:border-color 0.12s,color 0.12s}
+.track-yt:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ─── Trophy shelf slots ────────────────────────── */
+.shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:600px){.shelf-grid{grid-template-columns:repeat(2,1fr)}}
+.shelf-slot{
+  padding:14px 10px;border-radius:var(--radius);
+  border:1px dashed var(--border);background:var(--bg-low);
+  text-align:center;cursor:pointer;
+  transition:border-color 0.15s,background 0.15s;
+}
+.shelf-slot:hover{border-color:var(--red);background:rgba(255,180,171,0.07)}
+.shelf-slot-num{font-family:var(--mono);font-size:10px;color:var(--text-muted);margin-bottom:6px}
+.shelf-slot-name{font-size:12px;color:var(--text-dim);line-height:1.4}
+.shelf-slot-status{font-family:var(--mono);font-size:10px;color:var(--red);margin-top:4px}
+
+/* ─── Photo Wall ────────────────────────────────── */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;height:100%;overflow-y:auto}
+@media(max-width:640px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
+.photo-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--border-dim);background:var(--bg-mid);transition:transform 0.15s,border-color 0.15s;position:relative}
+.photo-card:hover{transform:scale(1.03);border-color:var(--amber)}
+.photo-card img{width:100%;height:140px;object-fit:cover;display:block}
+@media(max-width:640px){.photo-card img{height:110px}}
+.photo-card figcaption{padding:8px 10px;font-size:11px;font-family:var(--mono);color:var(--text-muted);line-height:1.4}
+.video-card{grid-column:span 2;border-radius:var(--radius);overflow:hidden;border:2px solid var(--amber);background:var(--bg-mid)}
+.video-card video{width:100%;max-height:200px;object-fit:cover}
+.video-card .video-caption{padding:10px 12px;font-size:12px;color:var(--text-dim);line-height:1.5;border-top:1px solid var(--border-dim)}
+.video-card .video-title{font-family:var(--serif);font-size:16px;color:var(--amber);margin-bottom:4px}
+
+/* ─── Lightbox ──────────────────────────────────── */
+#lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:min(90vw,800px);max-height:75vh;object-fit:contain;border-radius:var(--radius)}
+#lightbox-caption{margin-top:12px;font-size:13px;color:var(--text-dim);text-align:center;max-width:600px;line-height:1.6}
+#lightbox-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg-high);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:20px;transition:border-color 0.12s}
+#lightbox-close:hover{border-color:var(--amber);color:var(--amber)}
+#lightbox-prev,#lightbox-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(14,11,8,0.8);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:22px;transition:border-color 0.12s}
+#lightbox-prev{left:12px}
+#lightbox-next{right:12px}
+#lightbox-prev:hover,#lightbox-next:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ─── Signal Pulse Chart ────────────────────────── */
+#pulse-wrap{padding:20px;background:var(--bg-low);border-radius:var(--radius-lg);border:1px solid var(--border-dim);margin-top:8px}
+#pulse-svg{width:100%;height:140px}
+.pulse-label{font-family:var(--mono);font-size:9px;fill:var(--text-muted)}
+.pulse-axis{stroke:var(--border-dim);stroke-width:1}
+.pulse-line{fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pulse-area{fill:url(#pulseGrad);opacity:0.3}
+@keyframes drawLine{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+.pulse-line{stroke-dasharray:1200;animation:drawLine 2s var(--ease-enter) 0.3s forwards}
+
+/* ─── Sticky Note ───────────────────────────────── */
+.sticky-note{
+  background:#1a1206;border:1px solid #3a2800;border-radius:4px;
+  padding:16px;font-family:var(--sans);font-size:13px;color:#d4a855;
+  line-height:1.65;position:relative;
+  transform:rotate(-1.5deg);
+  box-shadow:2px 4px 20px rgba(0,0,0,0.6);
+}
+.sticky-note::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#8B5000,#FFB972,#8B5000)}
+
+/* ─── Gemini Key Modal ──────────────────────────── */
+#key-modal{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;padding:20px}
+#key-modal.open{display:flex}
+#key-modal .panel{background:var(--bg-mid);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:480px;width:100%;padding:28px}
+#key-modal h2{font-family:var(--serif);font-size:24px;margin-bottom:8px;color:var(--text)}
+#key-modal p{font-size:13px;color:var(--text-dim);margin-bottom:16px;line-height:1.6}
+#key-input{width:100%;background:var(--bg-low);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text);font-family:var(--mono);margin-bottom:12px}
+#key-input:focus{outline:none;border-color:var(--blue)}
+.key-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* ─── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+
+/* ─── Material Symbols utility ──────────────────── */
+.ms{font-family:'Material Symbols Outlined';font-weight:300;font-style:normal;font-size:inherit;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none;vertical-align:middle}
+
+/* ─── World 2 specific - shelf overlay accent ────── */
+.shelf-bg-tint{position:absolute;inset:0;background:rgba(14,11,8,0.5);pointer-events:none;z-index:1}
+
+/* ─── World 5 - block INDIE GAME poster ────────── */
+.w5-tint{position:absolute;inset:0;background:rgba(8,6,4,0.65);pointer-events:none;z-index:1}
+
+/* ─── Utility ───────────────────────────────────── */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+.flex{display:flex}.items-center{align-items:center}.gap-2{gap:8px}.gap-3{gap:12px}.mt-2{margin-top:8px}.mt-4{margin-top:16px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HUD
+════════════════════════════════════════════════════════ -->
+<div id="hud" role="banner">
+  <div class="hud-left">
+    <button id="hud-back" class="hud-btn" onclick="goBack()" aria-label="Return to 1 AM Desk">
+      <span class="ms">arrow_back</span> 1 AM Desk
+    </button>
+    <div>
+      <div class="hud-loc" id="hud-loc">WORLD 0 · 1 AM DESK · KANO → ENUGU</div>
+      <div class="hud-title">The Year I Failed (2026)</div>
+    </div>
+  </div>
+  <div class="hud-right">
+    <button class="hud-btn" id="btn-sound" onclick="toggleSound()" aria-label="Toggle ambient sound">
+      <span class="ms" id="sound-icon">volume_off</span>
+      <span id="sound-label">Sound: Off</span>
+    </button>
+    <button class="hud-btn" id="btn-gemini" onclick="openKeyModal()" aria-label="Set Gemini API key">
+      <span class="ms" style="color:var(--blue)">auto_awesome</span>
+      <span id="gemini-label">Gemini: No Key</span>
+    </button>
+    <div id="hud-progress" class="hud-btn" style="cursor:default">0 / 5 worlds visited</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     WORLD 0 — 1 AM KANO DESK
+════════════════════════════════════════════════════════ -->
+<section id="world-0" class="world active" role="main" aria-label="1 AM Kano Desk">
+  <div class="world-bg" style="background-image:url('assets/images/image_1.png')"></div>
+  <div class="world-scene">
+    <!-- Laptop screen hotspot -->
+    <button class="hotspot pulse" style="left:38%;top:40%" onclick="goWorld(1)" aria-label="Enter the 4GB Laptop">
+      <span class="ms">laptop_mac</span> Enter 4 GB Laptop
+    </button>
+    <!-- Earpiece hotspot -->
+    <button class="hotspot secondary" style="right:19%;bottom:30%" onclick="goWorld(3)" aria-label="Open earpiece soundscape">
+      <span class="ms">headphones</span> Earpiece
+    </button>
+    <!-- Phone hotspot -->
+    <button class="hotspot tertiary" style="right:26%;bottom:14%" onclick="goWorld(4)" aria-label="Open Kano NYSC photos">
+      <span class="ms">smartphone</span> Quiet Phone
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     WORLD 1 — INSIDE THE 4 GB LAPTOP
+════════════════════════════════════════════════════════ -->
+<section id="world-1" class="world" role="main" aria-label="Inside the 4GB Laptop">
+  <div class="world-bg" style="background-image:url('assets/images/image_2.png')"></div>
+  <div class="world-scene">
+    <button class="hotspot" style="left:11%;top:46%" onclick="openStory('frank')" aria-label="Frank project">
+      <span class="ms">music_note</span> Frank
+    </button>
+    <button class="hotspot secondary" style="left:30%;top:34%" onclick="openStory('handrail')" aria-label="Handrail project">
+      <span class="ms">shield</span> Handrail
+    </button>
+    <button class="hotspot secondary" style="left:48%;top:28%" onclick="openStory('village')" aria-label="Village project">
+      <span class="ms">school</span> Village
+    </button>
+    <button class="hotspot tertiary" style="right:22%;top:26%" onclick="openStory('placegraph')" aria-label="PlaceGraph project">
+      <span class="ms">hub</span> PlaceGraph
+    </button>
+    <button class="hotspot tertiary" style="right:10%;top:42%" onclick="openStory('lian')" aria-label="LIAN project">
+      <span class="ms">face</span> LIAN
+    </button>
+    <button class="hotspot danger" style="right:26%;bottom:28%" onclick="openStory('convointel')" aria-label="Convointel project">
+      <span class="ms">monitoring</span> Convointel
+    </button>
+    <button class="hotspot danger" style="left:22%;bottom:24%" onclick="openStory('may-crash')" aria-label="The May crash">
+      <span class="ms">warning</span> The May Crash
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     WORLD 2 — EMPTY TROPHY SHELF
+════════════════════════════════════════════════════════ -->
+<section id="world-2" class="world" role="main" aria-label="Empty Trophy Shelf">
+  <div class="world-bg" style="background-image:url('assets/images/image_3.png')"></div>
+  <div class="shelf-bg-tint"></div>
+  <div class="world-scene" style="overflow-y:auto;padding:16px 20px">
+    <div style="max-width:720px;margin:0 auto;padding-top:20px">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px;letter-spacing:1px">SCOREBOARD</div>
+      <div style="font-family:var(--serif);font-size:clamp(22px,4vw,34px);color:var(--text);margin-bottom:4px">0 / 8 Hackathons</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:20px">Zero ML offers. Zero trophies. Eight empty spots on the wall.</div>
+
+      <div class="shelf-grid" id="shelf-grid"></div>
+
+      <!-- Family pressure sticky note -->
+      <div class="sticky-note" style="margin-top:24px;max-width:420px">
+        <div style="font-family:var(--mono);font-size:10px;color:#8B5000;margin-bottom:8px;letter-spacing:1px">NOTE FROM HOME</div>
+        <p>"My brother: <em>'What is this thing you've been pressing? Why aren't you making money?'</em>"</p>
+        <p style="margin-top:8px">"My mom hasn't seen any results from the things I'm doing."</p>
+        <p style="margin-top:8px">December 31. I'm entering one more challenge anyway.</p>
+      </div>
+
+      <!-- Setback Tracer -->
+      <div class="ai-input-area" style="margin-top:24px;padding:20px;background:var(--bg-low);border-radius:var(--radius-lg);border:1px solid var(--border-dim)">
+        <div class="ai-input-label">
+          <span class="ms">auto_awesome</span>
+          <span>Setback Tracer — drop your own 2026 miss here</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">What did you try and not win this year? The room will trace what it quietly built in you.</p>
+        <div class="ai-input-row">
+          <textarea class="ai-textarea" id="tracer-input" placeholder="e.g. Applied for 40 jobs. Got one interview. Didn't get the offer." rows="2"></textarea>
+          <button class="ai-submit" id="tracer-btn" onclick="runSetbackTracer()">Trace it</button>
+        </div>
+        <div class="ai-response" id="tracer-response"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     WORLD 3 — THE 25-MIN KANO WALK
+════════════════════════════════════════════════════════ -->
+<section id="world-3" class="world" role="main" aria-label="The 25-minute Kano Walk">
+  <div class="world-bg" style="background-image:url('assets/images/image_4.png')"></div>
+  <div class="world-scene" style="overflow-y:auto;padding:16px 20px">
+    <div style="max-width:720px;margin:0 auto;padding-top:20px">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px;letter-spacing:1px">25-MINUTE WALK TO PPA · KANO</div>
+      <div style="font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);color:var(--text);margin-bottom:4px">My earpiece was my best friend.</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Every phase of this year had its own soundtrack. Tap a chapter.</div>
+
+      <div class="soundtrack-row" id="soundtrack-row"></div>
+      <div id="track-detail-container"></div>
+
+      <!-- Malaria note -->
+      <div style="margin-top:20px;padding:14px;border-radius:var(--radius);border:1px solid #693030;background:rgba(255,180,171,0.06);display:flex;gap:10px;align-items:flex-start">
+        <span class="ms" style="color:var(--red);font-size:20px;flex-shrink:0">thermostat</span>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">3× MALARIA · FIRST ILLNESS IN 6 YEARS</div>
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.6">The first two months. Then a third episode. I once joked that Kano should have been called "The Land of Mosquitoes." I was not entirely joking.</p>
+        </div>
+      </div>
+
+      <!-- 1 AM Room — Gemini voice/text -->
+      <div class="ai-input-area" style="margin-top:20px;padding:20px;background:var(--bg-low);border-radius:var(--radius-lg);border:1px solid var(--border-dim)">
+        <div class="ai-input-label">
+          <span class="ms">auto_awesome</span>
+          <span>Talk to the 1 AM Room</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">The room knows everything about Caleb's 2026. Ask it anything — about the year, the music, the heat, the heartbreak, the code that broke. It'll answer as the room.</p>
+        <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px">
+          <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
+            <span class="ms" id="voice-icon">mic</span>
+            <span id="voice-label">Speak to the room</span>
+          </button>
+          <span style="font-size:12px;color:var(--text-muted);padding-top:8px">or type below</span>
+        </div>
+        <div class="ai-input-row">
+          <textarea class="ai-textarea" id="room-input" placeholder="What was it really like in Kano?" rows="2"></textarea>
+          <button class="ai-submit" id="room-btn" onclick="runRoomAsk()">Ask Room</button>
+        </div>
+        <div class="ai-response" id="room-response"></div>
+        <button class="voice-btn" id="speak-response-btn" style="display:none;margin-top:10px" onclick="speakResponse()">
+          <span class="ms">volume_up</span> Read aloud
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     WORLD 4 — KANO NYSC PHOTO WALL
+════════════════════════════════════════════════════════ -->
+<section id="world-4" class="world" role="main" aria-label="Kano NYSC Photo Wall">
+  <div class="world-bg" style="background-image:url('assets/images/image_9.png')"></div>
+  <div class="world-scene" style="overflow-y:auto">
+    <div class="photo-grid" id="photo-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     WORLD 5 — QUIET NIGHT / SIGNAL PULSE
+════════════════════════════════════════════════════════ -->
+<section id="world-5" class="world" role="main" aria-label="Quiet Night - Signal Pulse">
+  <div class="world-bg" style="background-image:url('assets/images/image_15.png')"></div>
+  <div class="w5-tint"></div>
+  <div class="world-scene" style="overflow-y:auto;padding:16px 20px">
+    <div style="max-width:680px;margin:0 auto;padding-top:20px">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-bottom:4px;letter-spacing:1px">NOVEMBER 2026 · ENUGU</div>
+      <div style="font-family:var(--serif);font-size:clamp(22px,4vw,34px);color:var(--text);margin-bottom:16px">The quiet after the year</div>
+
+      <!-- Signal Pulse Chart -->
+      <div id="pulse-wrap">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-bottom:4px">CONNECTION SIGNAL · 2026</div>
+        <svg id="pulse-svg" aria-label="Monthly connection signal chart for 2026" role="img"></svg>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.5;font-style:italic">This is not a data visualization. It's how present someone was.</p>
+      </div>
+
+      <!-- Closing sticky note -->
+      <div class="sticky-note" style="margin-top:24px;transform:rotate(0.8deg)">
+        <div style="font-family:var(--mono);font-size:10px;color:#8B5000;margin-bottom:8px;letter-spacing:1px">DECEMBER 31, 2026</div>
+        <p>"I lost hope but I'm still hoping."</p>
+        <p style="margin-top:8px">"I'm broken but I'm still swinging."</p>
+        <p style="margin-top:8px">"No matter how much I lost, I'm still here — entering one more challenge on the last day of the year."</p>
+        <p style="margin-top:8px">That's the whole year. That's all of it.</p>
+      </div>
+
+      <!-- Closing paragraph -->
+      <div style="margin-top:24px;padding:20px;background:var(--bg-low);border-radius:var(--radius-lg);border:1px solid var(--border-dim)">
+        <p style="font-family:var(--serif);font-size:18px;color:var(--text);line-height:1.7;margin-bottom:12px">2026 was the year I tried everything and won nothing on paper. But I shipped Frank on a 4 GB laptop from Kano. I became CDS president. I survived three rounds of malaria and one breakup. I walked 25 minutes every morning in a city that still felt foreign.</p>
+        <p style="font-size:14px;color:var(--text-dim);line-height:1.75">The scoreboard says zero. But the person who entered Kano in December 2025 and the one who left in November 2026 are not the same person. Something got forged.</p>
+        <p style="font-size:14px;color:var(--text-dim);line-height:1.75;margin-top:12px">I don't know what 2027 holds. But I'll be there.</p>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-dim);display:flex;gap:10px;flex-wrap:wrap">
+          <a href="https://github.com/Udeibom" target="_blank" rel="noopener" class="overlay-link"><span class="ms" style="font-size:13px">code</span> GitHub</a>
+          <a href="https://devpost.com/Udeibom" target="_blank" rel="noopener" class="overlay-link"><span class="ms" style="font-size:13px">emoji_events</span> Devpost</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DIALOGUE BAR
+════════════════════════════════════════════════════════ -->
+<div id="dialogue-bar" role="complementary" aria-live="polite">
+  <p class="dialogue-text" id="dialogue-text">December 31, 1:00 AM. Zero hackathon wins. Zero ML offers. Still here. Click the laptop screen to step inside my 2026.</p>
+  <div class="dialogue-actions" id="dialogue-actions">
+    <button class="btn-primary" onclick="goWorld(1)">Open Laptop →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     STORY OVERLAY
+════════════════════════════════════════════════════════ -->
+<div class="overlay" id="story-overlay" role="dialog" aria-modal="true" aria-label="Story panel">
+  <div class="overlay-panel" id="story-panel">
+    <button class="overlay-close" onclick="closeOverlay('story-overlay')" aria-label="Close">
+      <span class="ms">close</span>
+    </button>
+    <div id="story-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TROPHY SLOT OVERLAY
+════════════════════════════════════════════════════════ -->
+<div class="overlay" id="trophy-overlay" role="dialog" aria-modal="true" aria-label="Hackathon post-mortem">
+  <div class="overlay-panel" id="trophy-panel">
+    <button class="overlay-close" onclick="closeOverlay('trophy-overlay')" aria-label="Close">
+      <span class="ms">close</span>
+    </button>
+    <div id="trophy-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     LIGHTBOX
+════════════════════════════════════════════════════════ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()" aria-label="Close lightbox"><span class="ms">close</span></button>
+  <button id="lightbox-prev" onclick="lightboxNav(-1)" aria-label="Previous photo"><span class="ms">chevron_left</span></button>
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-caption"></div>
+  <button id="lightbox-next" onclick="lightboxNav(1)" aria-label="Next photo"><span class="ms">chevron_right</span></button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     GEMINI KEY MODAL
+════════════════════════════════════════════════════════ -->
+<div id="key-modal" role="dialog" aria-modal="true" aria-label="Set Gemini API key">
+  <div class="panel">
+    <h2>Gemini API Key</h2>
+    <p>Two built-in keys are already active and will failover automatically. If both hit their quota, you can add your own Gemini API key here. It's stored only in your browser's localStorage — never sent anywhere except Google's API.</p>
+    <input type="password" id="key-input" placeholder="AIza..." autocomplete="off">
+    <div class="key-actions">
+      <button class="btn-ghost" onclick="closeKeyModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveKey()">Save Key</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ════════════════════════════════════════════════════════
+   WORLD DATA
+════════════════════════════════════════════════════════ */
+const WORLDS = {
+  0: { loc:'WORLD 0 · 1 AM DESK · KANO → ENUGU', dialogue:'December 31, 1:00 AM. Zero hackathon wins. Zero ML offers. Still here. Click the laptop screen to step inside my 2026.', actions:[{label:'Open Laptop →',world:1}] },
+  1: { loc:'WORLD 1 · INSIDE THE 4 GB LAPTOP', dialogue:'Six systems built on free-tier infrastructure from a 4 GB machine in Kano. Tap any project to see what it really was.', actions:[{label:'Empty Shelf →',world:2,cls:'btn-ghost red'},{label:'Kano Walk →',world:3,cls:'btn-ghost green'}] },
+  2: { loc:'WORLD 2 · THE EMPTY TROPHY SHELF', dialogue:'Eight hackathons. Zero wins. One ML interview passed with no offer. The shelf stays empty. But the work was real.', actions:[{label:'← Laptop',world:1,cls:'btn-ghost'},{label:'Kano Walk →',world:3,cls:'btn-ghost green'}] },
+  3: { loc:'WORLD 3 · 25-MIN WALK TO PPA · KANO', dialogue:'My earpiece was my best friend on this road. The music changed every few months. The road stayed the same.', actions:[{label:'← Empty Shelf',world:2,cls:'btn-ghost red'},{label:'Photo Wall →',world:4,cls:'btn-ghost green'}] },
+  4: { loc:'WORLD 4 · KANO NYSC PHOTO WALL', dialogue:'The place I arrived not knowing if I would survive. The place I didn\'t want to leave.', actions:[{label:'← Kano Walk',world:3,cls:'btn-ghost green'},{label:'Quiet Night →',world:5,cls:'btn-ghost blue'}] },
+  5: { loc:'WORLD 5 · QUIET NIGHT · ENUGU', dialogue:'The year is over. The score is still zero. But I\'m still here.', actions:[{label:'← Back to Desk',world:0,cls:'btn-ghost'}] },
+};
+
+const STORY_DATA = {
+  frank:{
+    tag:'KIROWEEN 2026 · Frank', title:'Frank', sub:'A music studio for people with a song in their head and no music training.',
+    constraint:'4 GB RAM · 512 MB free-tier backend · One person · Free-tier infrastructure',
+    body:`<p>Anything I look at can turn into a melody in my head. I have a good voice and a head full of song pieces. I have no musical training, I don't play an instrument, and I can't pay a producer.</p><p>So I built Frank — a seven-room studio that stitches songwriter, producer, arranger, session player, recording engineer and mixer into one conversation. It works from a hum, words, a photo, or the weather. It never overwrites your creative decisions.</p><p>Built on a 4 GB laptop. Backend on a 512 MB free-tier Render instance. I had to render section by section to cut peak memory from 800 MB to 240 MB just to keep it alive. Beat render time dropped from 81 seconds to 10 seconds.</p><p>26 specs, 489 completed tasks, 639 tests, 8 custom agents, 9 hooks, 10 steering docs. I used every Kiro feature at depth.</p>`,
+    links:[{label:'Devpost',url:'https://devpost.com/software/frank'},{label:'Live site',url:'https://frank-bay-zeta.vercel.app'}]
+  },
+  handrail:{
+    tag:'WEBMCP CHALLENGE · Handrail', title:'Handrail', sub:'WebMCP gives AI agents hands. Handrail gives people a say in what those hands are allowed to do.',
+    constraint:'Zero frameworks · No build step · Pure HTML, CSS, ES modules',
+    body:`<p>Picture yourself managing something important through an agent — trusting it to search, decide, and act on your behalf. At what point did you stop delegating a task and start surrendering control of the outcome?</p><p>Handrail is a four-gate pipeline: Tool-Trust → Authority Check → Human Confirmation → Execution. Every WebMCP tool invocation is checked deterministically before anything happens. A tool that's unauthorized never reaches confirmation at all.</p><p>I tested it live against ChatGPT's in-app browser and Gemini via Google's Model Context Tool Inspector. Real external agents, outside my own UI. It worked.</p>`,
+    links:[{label:'Devpost',url:'https://devpost.com/software/handrail'},{label:'Live site',url:'https://handail.netlify.app'}]
+  },
+  village:{
+    tag:'BUILD WITH AI: BASICS · Village', title:'Village', sub:'Lesson plans that fit your classroom.',
+    constraint:'Time pressure · Two failed attempts before this one shipped',
+    body:`<p>As someone who learns best by seeing things demonstrated, growing up in an educational system that leaned more towards theory than practice was a disadvantage. That was the inspiration.</p><p>I spent extensive time on two different projects that at the end didn't give me what I wanted before I started Village. I was short on time but still wanted to build something meaningful.</p><p>The core idea: AI shouldn't verify its own output. I built a shared JavaScript checker that independently validates lessons against the teacher's inventory and timing constraints. Deterministic code checking what AI generates.</p>`,
+    links:[{label:'Devpost',url:'https://devpost.com/software/village'},{label:'Live site',url:'https://village-plum.vercel.app'}]
+  },
+  placegraph:{
+    tag:'QLOO AGENTIC HACKATHON · PlaceGraph', title:'PlaceGraph', sub:'Maps a location\'s cultural DNA to surface the experiences that genuinely belong there.',
+    constraint:'The hardest part was not connecting APIs. It was making the intelligence trustworthy.',
+    body:`<p>I kept thinking about how businesses decide what to build in a particular place. Demographics, income levels, foot traffic — those things matter, but something important was missing: an understanding of the people themselves.</p><p>PlaceGraph connects a location, its audiences and their cultural affinities using Qloo's cultural intelligence alongside geographic and commercial context.</p><p>The challenge I kept running into: how do you stop an AI system from turning incomplete evidence into confident-sounding stories? I'm still working through that. But it now shapes how I think about evidence, confidence, and the distinction between what I know and what I still need to investigate.</p>`,
+    links:[{label:'Devpost',url:'https://devpost.com/software/placegraph'},{label:'Live site',url:'https://placegraph.vercel.app'}]
+  },
+  convointel:{
+    tag:'OPENAI BUILD WEEK · Convointel', title:'Convointel', sub:'Automatic reviews and actionable recommendations for AI applications.',
+    constraint:'The MVP is still shaky — but it\'s no longer an idea.',
+    body:`<p>A constant question I've had: what if post-production reviews of AI applications could be automated? Not just flagging issues, but telling you exactly what to do next.</p><p>Convointel sits in the middle of your production AI app and reviews it automatically. It converts AI interactions into canonical event models, then turns those into observations, metrics, reviews, recommendations, and deployment intelligence.</p><p>What I learned: "architecture should serve the product experience, not the other way around." That line from a Codex code review stuck with me.</p>`,
+    links:[{label:'Devpost',url:'https://devpost.com/software/convointel'}]
+  },
+  lian:{
+    tag:'YOUCAM HACKATHON · LIAN', title:'LIAN', sub:'An AI-powered personal skin companion that builds understanding over time.',
+    constraint:'Mobile + web · Expo + Supabase + Groq + Gemini + YouCam API',
+    body:`<p>LIAN builds a continuously evolving understanding of your skin by combining AI skin analysis (YouCam API), LLM reasoning (Groq), and a persistent personal skin profile.</p><p>Seven features: Skin Scan, Ask LIAN, Product Library, Routine Builder, Skin Timeline, Skin Detective, and a conversation layer that uses your full history to answer questions.</p><p>The architectural principle: YouCam provides visual intelligence (objective measurements), Groq and Gemini provide interpretation. All API secrets live in Supabase Edge Functions — nothing sensitive touches the client.</p>`,
+    links:[{label:'GitHub',url:'https://github.com/Udeibom/liam'},{label:'Live site',url:'https://liam-ecru.vercel.app'}]
+  },
+  'may-crash':{
+    tag:'MAY 2026 · THE ONE THAT NEVER SHIPPED', title:'The May Crash', sub:'The ML hackathon I never submitted.',
+    constraint:'Deadline: midnight. Code status: broken.',
+    body:`<p>I was training a model. At the peak of the run, I realized I had deleted the right dataset. The training had been running on the wrong data for hours.</p><p>I tried to fix it. The code broke. I couldn't figure out what was wrong before the deadline passed.</p><p>I never submitted. There's no Devpost page for this one. No "Built With" tags. No demo link.</p><p>Just a broken run, a missed deadline, and something I carried into the rest of the year.</p>`,
+    links:[]
+  }
+};
+
+const HACKATHONS = [
+  { name:'Frank', event:'Kiroween 2026', note:'Submitted. Winners TBD.', cls:'danger', story:'frank' },
+  { name:'Handrail', event:'WebMCP Challenge', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'handrail' },
+  { name:'Village', event:'Build With AI: Basics', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'village' },
+  { name:'PlaceGraph', event:'Qloo Agentic', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'placegraph' },
+  { name:'Convointel', event:'OpenAI Build Week', note:'Submitted. Winners announced. Nothing.', cls:'danger', story:'convointel' },
+  { name:'LIAN', event:'YouCam Hackathon', note:'Draft submission.', cls:'danger', story:'lian' },
+  { name:'The May ML Hackathon', event:'???', note:'Never submitted. Code broke.', cls:'danger', story:'may-crash' },
+  { name:'Phone-Call AI Hackathon', event:'Aug–Sep', note:"Walked away. Didn't think it would win.", cls:'danger', story:null },
+];
+
+const HACKATHON_DETAILS = [
+  { title:'Frank', event:'Kiroween 2026 · $100,000 prize pool', body:"Built a full music production studio. Seven rooms, shared song history, 26 specs, 489 tasks, 639 tests. Submitted the night before the deadline from Kano. Status: Winners TBD.", },
+  { title:'Handrail', event:'WebMCP Challenge · $35,000 prize pool', body:"Built a human authority layer for WebMCP agents in four days. Zero frameworks. Tested live against ChatGPT and Gemini. Winners announced. Nothing.", },
+  { title:'Village', event:'Build With AI: Basics · $2,500 prize pool', body:"Two failed projects before this one. Built Village in the remaining time. AI lesson generation with deterministic validation. Winners announced. Nothing.", },
+  { title:'PlaceGraph', event:'Qloo Agentic Hackathon · $25,000 prize pool', body:"Cultural intelligence for commercial place-making. Used Qloo's API. Winners announced. Nothing.", },
+  { title:'Convointel', event:'OpenAI Build Week · $100,000 prize pool', body:"Automated production reviews for AI applications. MVP is shaky but it shipped. 46,623 participants. Winners announced. Nothing.", },
+  { title:'LIAN', event:'YouCam API Hackathon', body:"Mobile + web AI skin companion. Draft submission.", },
+  { title:'The May ML Hackathon', event:'May 2026', body:"The one that never shipped. I deleted the right dataset mid-training. The code broke before the deadline. There's no Devpost page. Just a gap.", },
+  { title:'Phone-Call AI Hackathon', event:'Aug–Sep 2026 · Twilio Voice AI', body:"Spent nearly a month on it. Wrestling with billing credits. Stopped pursuing it. Didn't think it would win anyway.", },
+];
+
+const SOUNDTRACK = [
+  { chip:'Jan · Emin', artist:'EMIN & JONY', song:'Камин (Fireplace)', yt:'https://www.youtube.com/watch?v=EMIN_kamin_official', note:"First month in Kano. Christmas passed and no one around me noticed. I was listening to Russian ballads in a Muslim-dominated city where I arrived feeling like I was in an entirely different country." },
+  { chip:'Feb–Mar · Alan Walker & Sia', artist:'Alan Walker, Sia', song:'Various tracks — Sia: Bird Set Free, Courage to Change', yt:'https://www.youtube.com/watch?v=4nFtlPBT5SQ', note:"Building my personal site in February. Rewriting my CV. Sending applications to ML and AI engineering roles, watching Lagos onsite jobs pass me by from 740km away." },
+  { chip:'Apr–May · Lana Del Rey', artist:'Lana Del Rey', song:'Summertime Sadness', yt:'https://www.youtube.com/watch?v=TdrL3QxjyVw', note:"On repeat walking to the PPA in the heat. Something about that sadness was honest. It wasn't hopeless — it was full. The year felt that way too." },
+  { chip:'Jun–Jul · Afrobeats', artist:'Victony, Ayra Starr, Davido', song:'Soweto, Rush, KANTE', yt:'https://www.youtube.com/watch?v=mNNOzBrqTMI', note:"I passed an AI Engineer interview in late June. Never got the offer. The music shifted anyway. I started becoming accustomed to Kano. Became NEMA CDS PRO in March, president in July." },
+  { chip:'Aug–Sep · Omah Lay', artist:'Omah Lay', song:'Understand, Holy Ghost, Don\'t Love Me', yt:'https://www.youtube.com/watch?v=CJqAFfkJAU4', note:"The relationship was nearing its end. I could feel it in September. These songs kept finding me on the walk." },
+  { chip:'Oct · Soso', artist:'Omah Lay', song:'Soso', yt:'https://www.youtube.com/results?search_query=omah+lay+soso', note:"October. CDS picnic October 17 — my send-off. I sang Da'iman in Hausa. The same guy who arrived not knowing if he'd survive here, singing in Hausa at his farewell. Soso was on repeat after." },
+  { chip:'Nov–Dec · Coming home', artist:'Worship songs + Omah Lay', song:'Mary Go Round + Brian & Jenn Johnson', yt:'https://www.youtube.com/watch?v=5bRlDWGF5qI', note:"POP day, November. NYSC certificate in hand. Back in Enugu. Brian & Jenn Johnson, Tiffany Hudson through December. And right now, on the last night of 2026: Mary Go Round." },
+];
+
+const PHOTOS = [
+  { src:'assets/photos/bauchi_camp.jpeg', caption:'Bauchi NYSC camp, December 2025. The beginning. I arrived not knowing if I would survive a year here.' },
+  { src:'assets/photos/ppa_portrait.jpeg', caption:'At my PPA desk in Kano. That\'s the shirt I wore most of 2026. The computer room became my responsibility. Then the exam office too.' },
+  { src:'assets/photos/ppa_portrait2.jpeg', caption:'Thinking. PPA, Kano. The 8-to-4 schedule became 11-to-3 by the end. I stopped fighting it.' },
+  { src:'assets/photos/cds_members.jpeg', caption:'Some of my NEMA CDS members. I became PRO in March. President in July.' },
+  { src:'assets/photos/cds_group.jpeg', caption:'The full NEMA CDS group. These people made the Thursdays survivable.' },
+  { src:'assets/photos/cds_cat.jpeg', caption:'The cat that disrupted our CDS meeting. Nobody had an explanation. We just kept going.' },
+  { src:'assets/photos/picnic_group.jpeg', caption:'CDS picnic, October 17. My send-off. I didn\'t want to leave anymore.' },
+  { src:'assets/photos/picnic_group2.jpeg', caption:'The picnic table. Kano heat. Yellow flowers. Goodbye.' },
+  { src:'assets/photos/picnic_personal.jpeg', caption:'At the picnic. I sang Da\'iman in Hausa that day. I arrived not speaking a word of it.' },
+  { src:'assets/photos/pop_ppa_staff.jpeg', caption:'POP day. My PPA staff presenting my certificate of national service. They actually liked me.' },
+  { src:'assets/photos/pop_day.jpeg', caption:'POP day, November 2026. NYSC khaki. Certificate in hand. Saluting. I made it out.' },
+];
+
+const SIGNAL_DATA = [
+  { month:'Jan', val:3200 }, { month:'Feb', val:4100 }, { month:'Mar', val:3800 },
+  { month:'Apr', val:4600 }, { month:'May', val:5200 }, { month:'Jun', val:6000 },
+  { month:'Jul', val:6700 }, { month:'Aug', val:5400 }, { month:'Sep', val:2400 },
+  { month:'Oct', val:750 },  { month:'Nov', val:200 },  { month:'Dec', val:90 },
+];
+
+/* ════════════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════════════ */
+let currentWorld = 0;
+let previousWorld = 0;
+let visitedWorlds = new Set([0]);
+let activeTrackIdx = -1;
+let lightboxPhotos = [];
+let lightboxIdx = 0;
+let soundOn = false;
+let audioCtx = null;
+let ambientNodes = [];
+// Built-in key pool is served via /api/gemini — see api/gemini.js
+// GEMINI_KEYS stays empty in the frontend; the proxy handles rotation
+const GEMINI_KEYS = [];
+let geminiKey = localStorage.getItem('gk') || '';
+let speechSynth = window.speechSynthesis;
+let recognition = null;
+let isListening = false;
+let lastRoomResponse = '';
+
+/* ════════════════════════════════════════════════════════
+   WORLD NAVIGATION
+════════════════════════════════════════════════════════ */
+function goWorld(n) {
+  if(n === currentWorld) return;
+  previousWorld = currentWorld;
+  document.getElementById('world-'+currentWorld).classList.remove('active');
+  document.getElementById('world-'+n).classList.add('active');
+  currentWorld = n;
+  visitedWorlds.add(n);
+  updateHUD(n);
+  updateDialogue(n);
+  if(n === 5) drawPulseChart();
+}
+
+function goBack() { goWorld(0); }
+
+function updateHUD(n) {
+  const w = WORLDS[n];
+  document.getElementById('hud-loc').textContent = w.loc;
+  document.getElementById('hud-back').style.display = n === 0 ? 'none' : 'inline-flex';
+  document.getElementById('hud-progress').textContent = visitedWorlds.size + ' / 5 worlds visited';
+}
+
+function updateDialogue(n) {
+  const w = WORLDS[n];
+  document.getElementById('dialogue-text').textContent = w.dialogue;
+  const actionsEl = document.getElementById('dialogue-actions');
+  actionsEl.innerHTML = '';
+  (w.actions || []).forEach(a => {
+    const btn = document.createElement('button');
+    btn.className = a.cls || 'btn-primary';
+    btn.textContent = a.label;
+    if(a.world !== undefined) btn.onclick = () => goWorld(a.world);
+    actionsEl.appendChild(btn);
+  });
+}
+
+/* ════════════════════════════════════════════════════════
+   OVERLAYS
+════════════════════════════════════════════════════════ */
+function openOverlay(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow=''; }
+function closeOverlay(id) { document.getElementById(id).classList.remove('open'); }
+
+document.getElementById('story-overlay').addEventListener('click', e => { if(e.target === document.getElementById('story-overlay')) closeOverlay('story-overlay'); });
+document.getElementById('trophy-overlay').addEventListener('click', e => { if(e.target === document.getElementById('trophy-overlay')) closeOverlay('trophy-overlay'); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') { closeOverlay('story-overlay'); closeOverlay('trophy-overlay'); closeLightbox(); closeKeyModal(); } });
+
+function openStory(key) {
+  const d = STORY_DATA[key];
+  if(!d) return;
+  const html = `
+    <div class="overlay-tag">${d.tag}</div>
+    <div class="overlay-title">${d.title}</div>
+    <div class="overlay-sub">${d.sub}</div>
+    <div style="display:inline-block;padding:4px 10px;border-radius:var(--radius-full);border:1px solid var(--border-dim);font-family:var(--mono);font-size:10px;color:var(--text-muted);margin-bottom:16px">${d.constraint}</div>
+    <div class="overlay-body">${d.body}</div>
+    ${d.links && d.links.length ? `<div class="overlay-links">${d.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener" class="overlay-link"><span class="ms" style="font-size:13px">open_in_new</span>${l.label}</a>`).join('')}</div>` : ''}
+  `;
+  document.getElementById('story-content').innerHTML = html;
+  openOverlay('story-overlay');
+}
+
+function openTrophySlot(idx) {
+  const d = HACKATHON_DETAILS[idx];
+  const slot = HACKATHONS[idx];
+  const html = `
+    <div class="overlay-tag">HACKATHON ${idx+1} OF 8</div>
+    <div class="overlay-title">${d.title}</div>
+    <div class="overlay-sub">${d.event}</div>
+    <div class="overlay-body"><p>${d.body}</p></div>
+    ${slot.story ? `<div class="overlay-links"><button class="overlay-link" onclick="closeOverlay('trophy-overlay');openStory('${slot.story}')"><span class="ms" style="font-size:13px">arrow_forward</span>See the full project</button></div>` : ''}
+  `;
+  document.getElementById('trophy-content').innerHTML = html;
+  openOverlay('trophy-overlay');
+}
+
+/* ════════════════════════════════════════════════════════
+   BUILD WORLD 2: SHELF GRID
+════════════════════════════════════════════════════════ */
+function buildShelfGrid() {
+  const grid = document.getElementById('shelf-grid');
+  HACKATHONS.forEach((h, i) => {
+    const slot = document.createElement('div');
+    slot.className = 'shelf-slot';
+    slot.setAttribute('role','button');
+    slot.setAttribute('tabindex','0');
+    slot.setAttribute('aria-label', `Hackathon ${i+1}: ${h.name}`);
+    slot.innerHTML = `<div class="shelf-slot-num">#${i+1}</div><div class="shelf-slot-name">${h.name}</div><div class="shelf-slot-status">${h.note}</div>`;
+    slot.onclick = () => openTrophySlot(i);
+    slot.onkeydown = e => { if(e.key==='Enter'||e.key===' ') openTrophySlot(i); };
+    grid.appendChild(slot);
+  });
+}
+
+/* ════════════════════════════════════════════════════════
+   BUILD WORLD 3: SOUNDTRACK
+════════════════════════════════════════════════════════ */
+function buildSoundtrack() {
+  const row = document.getElementById('soundtrack-row');
+  const container = document.getElementById('track-detail-container');
+  SOUNDTRACK.forEach((t, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'track-chip';
+    chip.textContent = t.chip;
+    chip.setAttribute('aria-label', `Open track: ${t.chip}`);
+    chip.onclick = () => toggleTrack(i);
+    row.appendChild(chip);
+  });
+
+  SOUNDTRACK.forEach((t, i) => {
+    const detail = document.createElement('div');
+    detail.className = 'track-detail';
+    detail.id = 'track-'+i;
+    detail.innerHTML = `
+      <div class="track-artist">${t.artist}</div>
+      <div class="track-song">${t.song}</div>
+      <p class="track-note">${t.note}</p>
+      ${t.yt ? `<a href="${t.yt}" target="_blank" rel="noopener" class="track-yt"><span class="ms" style="font-size:13px">play_circle</span>Listen on YouTube</a>` : ''}
+    `;
+    container.appendChild(detail);
+  });
+}
+
+function toggleTrack(i) {
+  const chips = document.querySelectorAll('.track-chip');
+  const details = document.querySelectorAll('.track-detail');
+  if(activeTrackIdx === i) {
+    chips[i].classList.remove('active');
+    details[i].classList.remove('open');
+    activeTrackIdx = -1;
+  } else {
+    if(activeTrackIdx >= 0) { chips[activeTrackIdx].classList.remove('active'); details[activeTrackIdx].classList.remove('open'); }
+    chips[i].classList.add('active');
+    details[i].classList.add('open');
+    activeTrackIdx = i;
+  }
+}
+
+/* ════════════════════════════════════════════════════════
+   BUILD WORLD 4: PHOTO WALL
+════════════════════════════════════════════════════════ */
+function buildPhotoWall() {
+  const grid = document.getElementById('photo-grid');
+  lightboxPhotos = [];
+
+  // Video card first
+  const videoCard = document.createElement('div');
+  videoCard.className = 'video-card';
+  videoCard.innerHTML = `
+    <video controls preload="metadata" poster="assets/images/image_11.png">
+      <source src="assets/video/picnic_singing.mp4" type="video/mp4">
+      Your browser doesn't support HTML5 video.
+    </video>
+    <div class="video-caption">
+      <div class="video-title">Da'iman (Hausa) — October 17 Picnic</div>
+      The same person who arrived in Kano not speaking a word of Hausa, singing in Hausa at his CDS send-off picnic.
+    </div>
+  `;
+  grid.appendChild(videoCard);
+
+  PHOTOS.forEach((p, i) => {
+    lightboxPhotos.push(p);
+    const fig = document.createElement('figure');
+    fig.className = 'photo-card';
+    fig.setAttribute('role','button');
+    fig.setAttribute('tabindex','0');
+    fig.setAttribute('aria-label', p.caption);
+    fig.innerHTML = `<img src="${p.src}" alt="${p.caption}" loading="lazy"><figcaption>${p.caption.substring(0, 60)}${p.caption.length > 60 ? '...' : ''}</figcaption>`;
+    fig.onclick = () => openLightbox(i);
+    fig.onkeydown = e => { if(e.key==='Enter'||e.key===' ') openLightbox(i); };
+    grid.appendChild(fig);
+  });
+}
+
+/* ════════════════════════════════════════════════════════
+   LIGHTBOX
+════════════════════════════════════════════════════════ */
+function openLightbox(idx) {
+  lightboxIdx = idx;
+  const p = lightboxPhotos[idx];
+  document.getElementById('lightbox-img').src = p.src;
+  document.getElementById('lightbox-img').alt = p.caption;
+  document.getElementById('lightbox-caption').textContent = p.caption;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+function lightboxNav(dir) {
+  lightboxIdx = (lightboxIdx + dir + lightboxPhotos.length) % lightboxPhotos.length;
+  openLightbox(lightboxIdx);
+}
+
+document.getElementById('lightbox').addEventListener('click', e => { if(e.target === document.getElementById('lightbox')) closeLightbox(); });
+
+/* ════════════════════════════════════════════════════════
+   WORLD 5: SIGNAL PULSE CHART
+════════════════════════════════════════════════════════ */
+function drawPulseChart() {
+  const svg = document.getElementById('pulse-svg');
+  const W = svg.clientWidth || 600;
+  const H = 140;
+  const pad = { top:10, right:20, bottom:30, left:20 };
+  const iW = W - pad.left - pad.right;
+  const iH = H - pad.top - pad.bottom;
+  const max = Math.max(...SIGNAL_DATA.map(d=>d.val));
+  const pts = SIGNAL_DATA.map((d,i) => ({
+    x: pad.left + (i / (SIGNAL_DATA.length-1)) * iW,
+    y: pad.top + iH - (d.val / max) * iH
+  }));
+
+  // Build smooth path using cubic bezier
+  let path = `M ${pts[0].x},${pts[0].y}`;
+  for(let i=1; i<pts.length; i++) {
+    const prev = pts[i-1], cur = pts[i];
+    const cx = (prev.x + cur.x) / 2;
+    path += ` C ${cx},${prev.y} ${cx},${cur.y} ${cur.x},${cur.y}`;
+  }
+  const areaPath = path + ` L ${pts[pts.length-1].x},${pad.top+iH} L ${pts[0].x},${pad.top+iH} Z`;
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="pulseGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFB972" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#FFB972" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="pulse-area" d="${areaPath}"/>
+    <path class="pulse-line" d="${path}"/>
+    ${SIGNAL_DATA.map((d,i)=>{
+      const x = pad.left + (i/(SIGNAL_DATA.length-1))*iW;
+      return `<text class="pulse-label" x="${x}" y="${H-6}" text-anchor="middle">${d.month}</text>`;
+    }).join('')}
+    ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3" fill="#FFB972" opacity="0.8"/>`).join('')}
+  `;
+}
+
+/* ════════════════════════════════════════════════════════
+   GEMINI API
+════════════════════════════════════════════════════════ */
+const CALEB_CONTEXT = `You are answering questions about Caleb Udeibom's 2026. Here is everything you know about his year:
+
+Caleb is a developer from Enugu, Nigeria. He started 2026 applying for ML/AI engineering roles and never landed one. He was doing his NYSC (National Youth Service Corps) in Kano State, Nigeria, arriving December 2025 and passing out (graduating) in November 2026. Kano is a predominantly Muslim northern city — he arrived feeling like he was in a foreign country. He couldn't sit between two women in a keke (tricycle taxi). He didn't speak Hausa and struggled to communicate with everyone from students to market vendors.
+
+His PPA (Place of Primary Assignment) had 8am-4pm hours, but he eventually moved to 11am-3pm. He ran the computer room and was also made exam officer. He walked 25 minutes to his PPA every weekday with his earpiece always in. His earpiece was his best friend.
+
+He became PRO of his NEMA CDS (Community Development Service) group in March, then president in July until POP day.
+
+He had 3 serious episodes of malaria — the first illness he'd had in 6 years. He was once hospitalized. He joked Kano should be called "The Land of Mosquitoes."
+
+By August he started becoming accustomed to Kano. By October he didn't want to leave. His CDS mates threw him a send-off picnic on October 17. He sang Da'iman (a Hausa song) at the picnic.
+
+His soundtrack through the year:
+- January: Emin & JONY - Камин/Fireplace (Russian ballads in a Muslim city at Christmas)
+- February-March: Alan Walker, Sia
+- April-May: Lana Del Rey - Summertime Sadness (on repeat)
+- June-July: Afrobeats — Victony, Ayra Starr, Davido
+- August-September: Omah Lay — Understand, Holy Ghost, Don't Love Me (relationship ending)
+- October: Omah Lay — Soso (take my pain away)
+- November-December: Worship songs (Brian & Jenn Johnson, Tiffany Hudson), then Omah Lay — Mary Go Round
+
+His relationship: He had a girlfriend he chatted with consistently. The messages peaked at 6,700+ in July. By September/October the relationship was clearly ending. By November the signal was nearly gone.
+
+His hackathon journey: He entered 8 hackathons in 2026, winning none. 
+- Frank (Kiroween 2026): A music studio for people with songs in their heads. Built on a 4GB laptop, 512MB free-tier backend. 26 specs, 489 tasks, 639 tests. Submitted.
+- Handrail (WebMCP Challenge): Human authority layer for AI agents. Pure HTML/JS. Tested against real external agents. Submitted.
+- Village (Build With AI: Basics): Lesson plans that fit any classroom. Two failed projects before this one. Submitted.
+- PlaceGraph (Qloo Agentic): Cultural intelligence for commercial place-making. Submitted.
+- Convointel (OpenAI Build Week): Automatic reviews for AI apps. Submitted.
+- LIAN (YouCam Hackathon): AI skin companion. Draft submission.
+- May ML hackathon: Never submitted — deleted the right dataset mid-training. Code broke before deadline.
+- Phone-call AI hackathon: Walked away in August/September.
+
+He also passed an AI Engineer interview in late June. Never got the offer. Got a WTO rejection in July.
+
+Family pressure: His brother asks what this "pressing" (coding) is and why he isn't making money. His mom hasn't seen any results. December 31, he's still entering one more challenge.
+
+His emotional state: broken but still going. Lost hope but still hoping. Overwhelmed like it's his last breath but also hopeful. The year felt like failing in everything — but he kept shipping, kept building.
+
+He describes 2026 as "The Year I Failed."`;
+
+// Try each key in order; move to next on quota/rate-limit errors
+async function callGeminiWithKey(key, prompt, systemPrompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`;
+  const body = {
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role:'user', parts:[{ text: prompt }] }],
+    generationConfig: { maxOutputTokens: 400, temperature: 0.85 }
+  };
+  const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+  if(!res.ok) {
+    const err = await res.json().catch(()=>({}));
+    const msg = err.error?.message || '';
+    // These errors mean the key itself is exhausted/rate-limited — try next key
+    if(res.status === 429 || res.status === 503 || msg.includes('quota') || msg.includes('RESOURCE_EXHAUSTED')) {
+      throw { retryable: true, message: 'Quota exceeded on this key.' };
+    }
+    // Auth errors — key is invalid, try next
+    if(res.status === 400 && (msg.includes('API_KEY') || msg.includes('API key'))) {
+      throw { retryable: true, message: 'Invalid API key.' };
+    }
+    throw { retryable: false, message: 'Gemini API error: ' + (msg || res.status) };
+  }
+  const data = await res.json();
+  return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response.';
+}
+
+async function callGemini(prompt, systemPrompt) {
+  // 1. Try the serverless proxy (keys stored in Vercel env vars, never in the repo)
+  try {
+    const res = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, systemPrompt })
+    });
+    if(res.ok) {
+      const data = await res.json();
+      if(data.text) return data.text;
+    }
+    // Proxy returned an error — fall through to user key
+    const err = await res.json().catch(()=>({}));
+    if(err.allKeysExhausted) {
+      // Both server keys exhausted — try user key or ask
+      if(!geminiKey) { openKeyModal(); return null; }
+    }
+  } catch(_) {
+    // Proxy unreachable (e.g. local dev) — fall through
+  }
+
+  // 2. Try user-supplied key if set
+  if(geminiKey) {
+    try {
+      return await callGeminiWithKey(geminiKey, prompt, systemPrompt);
+    } catch(e) {
+      throw new Error(e.message || 'Gemini error with your key.');
+    }
+  }
+
+  // 3. No key at all
+  openKeyModal();
+  return null;
+}
+
+async function runSetbackTracer() {
+  const input = document.getElementById('tracer-input').value.trim();
+  if(!input) return;
+  const btn = document.getElementById('tracer-btn');
+  const resp = document.getElementById('tracer-response');
+  btn.disabled = true;
+  resp.textContent = 'Tracing…';
+  resp.className = 'ai-response visible loading';
+  const sys = `${CALEB_CONTEXT}
+
+You are the Setback Tracer. Someone has shared a 2026 setback with you. Your job is to respond with 3–5 sentences that:
+1. Acknowledge their specific setback with genuine empathy (not generic platitudes)
+2. Trace what it may have been quietly building in them — a skill, a threshold, a kind of honesty about themselves
+3. Connect it, if you can, to Caleb's own experience of trying and not winning
+
+Be specific, honest, and human. No corporate phrases. No "Great question!" energy. Write like someone who has actually failed at things.`;
+  try {
+    const text = await callGemini(input, sys);
+    if(text) { resp.textContent = text; resp.className = 'ai-response visible'; }
+  } catch(e) {
+    resp.textContent = 'Error: ' + e.message;
+    resp.className = 'ai-response visible';
+  }
+  btn.disabled = false;
+}
+
+async function runRoomAsk() {
+  const input = document.getElementById('room-input').value.trim();
+  if(!input) return;
+  const btn = document.getElementById('room-btn');
+  const resp = document.getElementById('room-response');
+  btn.disabled = true;
+  resp.textContent = 'The room is thinking…';
+  resp.className = 'ai-response visible loading';
+  const sys = `${CALEB_CONTEXT}
+
+You are the 1 AM Kano room speaking in first person. You are the desk, the lamp, the earpiece, the warm tungsten light, the open window onto Kano at night. You were there for all of it.
+
+When someone asks you something, respond as the room would — atmospheric, specific, present. You remember everything. You speak in short paragraphs. You are honest, not poetic for the sake of it. You don't repeat information robotically — you share the feeling of a moment. Max 150 words.`;
+  try {
+    const text = await callGemini(input, sys);
+    if(text) {
+      resp.textContent = text;
+      resp.className = 'ai-response visible';
+      lastRoomResponse = text;
+      document.getElementById('speak-response-btn').style.display = 'inline-flex';
+    }
+  } catch(e) {
+    resp.textContent = 'Error: ' + e.message;
+    resp.className = 'ai-response visible';
+  }
+  btn.disabled = false;
+}
+
+/* ════════════════════════════════════════════════════════
+   VOICE INPUT (Web Speech API)
+════════════════════════════════════════════════════════ */
+function toggleVoice() {
+  if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('Your browser doesn\'t support voice input. Please type your question instead.');
+    return;
+  }
+  if(isListening) { stopVoice(); return; }
+  startVoice();
+}
+
+function startVoice() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.onresult = e => {
+    const transcript = e.results[0][0].transcript;
+    document.getElementById('room-input').value = transcript;
+    stopVoice();
+    runRoomAsk();
+  };
+  recognition.onerror = () => stopVoice();
+  recognition.onend = () => stopVoice();
+  recognition.start();
+  isListening = true;
+  const btn = document.getElementById('voice-btn');
+  btn.classList.add('listening');
+  document.getElementById('voice-icon').textContent = 'mic_off';
+  document.getElementById('voice-label').textContent = 'Listening… (tap to stop)';
+}
+
+function stopVoice() {
+  if(recognition) recognition.stop();
+  isListening = false;
+  const btn = document.getElementById('voice-btn');
+  btn.classList.remove('listening');
+  document.getElementById('voice-icon').textContent = 'mic';
+  document.getElementById('voice-label').textContent = 'Speak to the room';
+}
+
+/* ════════════════════════════════════════════════════════
+   TEXT-TO-SPEECH
+════════════════════════════════════════════════════════ */
+function speakResponse() {
+  if(!lastRoomResponse || !speechSynth) return;
+  speechSynth.cancel();
+  const utt = new SpeechSynthesisUtterance(lastRoomResponse);
+  utt.rate = 0.9;
+  utt.pitch = 0.95;
+  speechSynth.speak(utt);
+}
+
+/* ════════════════════════════════════════════════════════
+   AMBIENT SOUND (Web Audio API)
+════════════════════════════════════════════════════════ */
+function toggleSound() {
+  if(soundOn) { stopSound(); } else { startSound(); }
+}
+
+function startSound() {
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const master = audioCtx.createGain();
+    master.gain.setValueAtTime(0, audioCtx.currentTime);
+    master.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 2);
+    master.connect(audioCtx.destination);
+
+    // Low room hum
+    const osc1 = audioCtx.createOscillator();
+    osc1.type = 'sine'; osc1.frequency.value = 60;
+    const g1 = audioCtx.createGain(); g1.gain.value = 0.4;
+    osc1.connect(g1); g1.connect(master); osc1.start();
+
+    // Slight higher harmonic
+    const osc2 = audioCtx.createOscillator();
+    osc2.type = 'sine'; osc2.frequency.value = 120;
+    const g2 = audioCtx.createGain(); g2.gain.value = 0.1;
+    osc2.connect(g2); g2.connect(master); osc2.start();
+
+    // Brown noise approximation
+    const bufferSize = audioCtx.sampleRate * 2;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for(let i=0; i<bufferSize; i++) {
+      const white = Math.random()*2-1;
+      data[i] = (lastOut + (0.02 * white)) / 1.02;
+      lastOut = data[i];
+      data[i] *= 3.5;
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer; noise.loop = true;
+    const gn = audioCtx.createGain(); gn.gain.value = 0.06;
+    noise.connect(gn); gn.connect(master); noise.start();
+
+    ambientNodes = [osc1, osc2, noise, master];
+    soundOn = true;
+    document.getElementById('sound-icon').textContent = 'volume_up';
+    document.getElementById('sound-label').textContent = 'Sound: On';
+  } catch(e) { console.warn('Audio init failed:', e); }
+}
+
+function stopSound() {
+  if(audioCtx) {
+    ambientNodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch(e){} });
+    audioCtx.close();
+    audioCtx = null;
+  }
+  ambientNodes = [];
+  soundOn = false;
+  document.getElementById('sound-icon').textContent = 'volume_off';
+  document.getElementById('sound-label').textContent = 'Sound: Off';
+}
+
+/* ════════════════════════════════════════════════════════
+   GEMINI KEY MODAL
+════════════════════════════════════════════════════════ */
+function openKeyModal() {
+  document.getElementById('key-input').value = geminiKey ? '••••••••••••••••' : '';
+  document.getElementById('key-modal').classList.add('open');
+}
+
+function closeKeyModal() { document.getElementById('key-modal').classList.remove('open'); }
+
+function saveKey() {
+  const val = document.getElementById('key-input').value.trim();
+  if(val && val !== '••••••••••••••••') {
+    geminiKey = val;
+    localStorage.setItem('gk', val);
+  }
+  const hasCustom = !!geminiKey;
+  document.getElementById('gemini-label').textContent = hasCustom ? 'Gemini: Active + Custom' : 'Gemini: Active';
+  closeKeyModal();
+}
+
+document.getElementById('key-modal').addEventListener('click', e => { if(e.target === document.getElementById('key-modal')) closeKeyModal(); });
+document.getElementById('key-input').addEventListener('keydown', e => { if(e.key === 'Enter') saveKey(); });
+
+/* ════════════════════════════════════════════════════════
+   KEYBOARD ENTER for textareas
+════════════════════════════════════════════════════════ */
+document.getElementById('tracer-input').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); runSetbackTracer(); } });
+document.getElementById('room-input').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); runRoomAsk(); } });
+
+/* ════════════════════════════════════════════════════════
+   RESIZE: redraw chart if world 5 is active
+════════════════════════════════════════════════════════ */
+window.addEventListener('resize', () => { if(currentWorld === 5) drawPulseChart(); });
+
+/* ════════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════════ */
+(function init() {
+  buildShelfGrid();
+  buildSoundtrack();
+  buildPhotoWall();
+  updateHUD(0);
+  updateDialogue(0);
+  // Set Gemini label — built-in keys are always present
+  document.getElementById('gemini-label').textContent = geminiKey ? 'Gemini: Active + Custom' : 'Gemini: Active';
+})();
+</script>
+</body>
+</html>
