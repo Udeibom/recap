@@ -191,26 +191,123 @@ img,video{display:block;max-width:100%}
 .voice-btn.listening{border-color:var(--red);color:var(--red);background:rgba(255,180,171,0.12);animation:pulse 1.2s infinite}
 .voice-btn .ms{font-size:16px}
 
-/* ─── Soundtrack chips ──────────────────────────── */
-.soundtrack-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.track-chip{
-  padding:5px 12px;border-radius:var(--radius-full);
-  border:1px solid var(--border);background:var(--bg-high);
+/* ─── Music World (World 3 — the earpiece year) ─── */
+#world-3 .world-bg{
+  filter:var(--walk-filter,none);
+  transition:filter 1.4s ease, opacity 1.2s ease;
+}
+#walk-bg2{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  opacity:0;transition:opacity 1.4s var(--ease-enter);
+}
+#walk-bg2::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,11,8,0.88) 0%,rgba(14,11,8,0.25) 50%,transparent 100%);
+}
+.walk-tint{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  transition:background 1.4s ease, opacity 1.4s ease;
+}
+
+/* Phase strip — the year in seven taps */
+.phase-strip{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.phase-chip{
+  padding:6px 14px;border-radius:var(--radius-full);
+  border:1px solid var(--border);background:rgba(34,31,28,0.75);
   font-family:var(--mono);font-size:11px;color:var(--text-muted);
-  transition:border-color 0.12s,color 0.12s,background 0.12s;cursor:pointer;
+  transition:border-color 0.15s,color 0.15s,background 0.15s,box-shadow 0.15s;
+  backdrop-filter:blur(6px);
 }
-.track-chip:hover,.track-chip.active{border-color:var(--green);color:var(--green);background:rgba(186,204,169,0.1)}
-.track-detail{
-  display:none;margin-top:12px;padding:14px;
-  border-radius:var(--radius);background:var(--bg-low);
-  border:1px solid var(--border-dim);border-left:3px solid var(--green);
+.phase-chip:hover{border-color:var(--text-dim);color:var(--text-dim)}
+.phase-chip.active{
+  border-color:var(--phase-accent,var(--green));
+  color:var(--phase-accent,var(--green));
+  background:rgba(20,17,14,0.9);
+  box-shadow:0 0 18px -6px var(--phase-accent,var(--green));
 }
-.track-detail.open{display:block}
-.track-artist{font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px}
-.track-song{font-family:var(--serif);font-size:18px;color:var(--text);margin-bottom:8px}
-.track-note{font-size:13px;color:var(--text-dim);line-height:1.65}
-.track-yt{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--text-muted);text-decoration:none;border:1px solid var(--border-dim);padding:3px 10px;border-radius:var(--radius-full);transition:border-color 0.12s,color 0.12s}
-.track-yt:hover{border-color:var(--amber);color:var(--amber)}
+
+/* Phase panel */
+.phase-panel{
+  margin-top:14px;padding:20px;
+  border-radius:var(--radius-lg);
+  background:rgba(16,14,11,0.82);
+  border:1px solid var(--border-dim);
+  border-left:3px solid var(--phase-accent,var(--green));
+  backdrop-filter:blur(10px);
+}
+.phase-kicker{font-family:var(--mono);font-size:10px;color:var(--phase-accent,var(--green));letter-spacing:1.5px;margin-bottom:6px}
+.phase-title{font-family:var(--serif);font-size:clamp(20px,3.5vw,28px);color:var(--text);line-height:1.25;margin-bottom:8px}
+.phase-vibe{font-size:13.5px;color:var(--text-dim);line-height:1.7;margin-bottom:14px}
+
+/* Life notes inside a phase */
+.phase-notes{margin:0 0 14px;padding:12px 14px;border-radius:var(--radius);background:rgba(10,8,6,0.5);border:1px solid var(--border-dim)}
+.phase-notes-title{font-family:var(--mono);font-size:10px;color:var(--text-muted);letter-spacing:1.5px;margin-bottom:8px}
+.phase-notes li{font-size:12.5px;color:var(--text-dim);line-height:1.6;list-style:none;padding-left:14px;position:relative}
+.phase-notes li::before{content:'·';position:absolute;left:2px;color:var(--phase-accent,var(--green))}
+
+/* Song rows */
+.songs-title{font-family:var(--mono);font-size:10px;color:var(--text-muted);letter-spacing:1.5px;margin-bottom:8px}
+.song-group-label{font-family:var(--mono);font-size:10px;color:var(--red);letter-spacing:1px;margin:12px 0 6px}
+.song-row{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  width:100%;padding:7px 10px;border-radius:var(--radius);
+  border:none;background:transparent;text-align:left;
+  transition:background 0.12s;cursor:pointer;
+}
+.song-row:hover{background:rgba(255,255,255,0.04)}
+.song-row.playing{background:rgba(255,255,255,0.06)}
+.song-row.playing .song-title{color:var(--phase-accent,var(--green))}
+.song-ico{font-size:14px;color:var(--text-muted);flex-shrink:0;align-self:center}
+.song-row.playing .song-ico{color:var(--phase-accent,var(--green))}
+.song-artist{font-family:var(--mono);font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;max-width:40%}
+.song-title{font-size:13px;color:var(--text-dim);flex:1;text-align:right;line-height:1.45}
+.phase-panel .song-row:hover .song-title{color:var(--phase-accent,var(--green))}
+
+/* Stats row — real evidence under the music */
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-dim)}
+.stat-chip{
+  display:flex;flex-direction:column;gap:2px;
+  padding:8px 14px;border-radius:var(--radius);
+  background:rgba(10,8,6,0.55);border:1px solid var(--border-dim);
+}
+.stat-num{font-family:var(--mono);font-size:16px;color:var(--phase-accent,var(--green))}
+.stat-label{font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:1px}
+
+/* ─── Year Diagnosis cards (World 2) ───────────── */
+.diag-cards{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.diag-card{
+  padding:14px 16px;border-radius:var(--radius);
+  background:var(--bg-low);border:1px solid var(--border-dim);
+  border-left:3px solid var(--amber);
+  animation:panelUp 0.35s var(--ease-enter) both;
+}
+.diag-card[data-tag="CONTRADICTION"]{border-left-color:var(--red)}
+.diag-card[data-tag="EVIDENCE"]{border-left-color:var(--blue)}
+.diag-card[data-tag="UNEXPLAINED"]{border-left-color:var(--text-muted)}
+.diag-card-tag{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px}
+.diag-card[data-tag="PATTERN"] .diag-card-tag{color:var(--amber)}
+.diag-card[data-tag="CONTRADICTION"] .diag-card-tag{color:var(--red)}
+.diag-card[data-tag="EVIDENCE"] .diag-card-tag{color:var(--blue)}
+.diag-card-text{font-size:13px;color:var(--text-dim);line-height:1.7}
+
+/* ─── Now-playing mini bar (in-page 30s previews) ── */
+#np-bar{
+  position:fixed;bottom:84px;left:50%;transform:translateX(-50%);
+  z-index:150;display:none;align-items:center;gap:12px;
+  width:min(520px,calc(100vw - 32px));
+  padding:10px 14px;border-radius:var(--radius-full);
+  background:rgba(16,14,11,0.95);border:1px solid var(--border);
+  backdrop-filter:blur(14px);box-shadow:0 8px 32px rgba(0,0,0,0.6);
+}
+#np-bar.open{display:flex}
+#np-art{width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--bg-high);flex-shrink:0}
+#np-meta{flex:1;min-width:0}
+#np-title{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np-sub{font-family:var(--mono);font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#np-bar button{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg-high);color:var(--text-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.12s,color 0.12s}
+#np-bar button:hover{border-color:var(--amber);color:var(--amber)}
+#np-icon{font-size:18px}
 
 /* ─── Trophy shelf slots ────────────────────────── */
 .shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
@@ -226,18 +323,132 @@ img,video{display:block;max-width:100%}
 .shelf-slot-name{font-size:12px;color:var(--text-dim);line-height:1.4}
 .shelf-slot-status{font-family:var(--mono);font-size:10px;color:var(--red);margin-top:4px}
 
-/* ─── Photo Wall ────────────────────────────────── */
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;height:100%;overflow-y:auto}
-@media(max-width:640px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
-.photo-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;border:1px solid var(--border-dim);background:var(--bg-mid);transition:transform 0.15s,border-color 0.15s;position:relative}
-.photo-card:hover{transform:scale(1.03);border-color:var(--amber)}
-.photo-card img{width:100%;height:140px;object-fit:cover;display:block}
-@media(max-width:640px){.photo-card img{height:110px}}
-.photo-card figcaption{padding:8px 10px;font-size:11px;font-family:var(--mono);color:var(--text-muted);line-height:1.4}
-.video-card{grid-column:span 2;border-radius:var(--radius);overflow:hidden;border:2px solid var(--amber);background:var(--bg-mid)}
-.video-card video{width:100%;max-height:200px;object-fit:cover}
-.video-card .video-caption{padding:10px 12px;font-size:12px;color:var(--text-dim);line-height:1.5;border-top:1px solid var(--border-dim)}
-.video-card .video-title{font-family:var(--serif);font-size:16px;color:var(--amber);margin-bottom:4px}
+/* ─── Photo Reel (World 4 — cinematic slideshow) ─── */
+#photo-reel{
+  position:absolute;
+  top:48px;left:0;right:0;bottom:72px;
+  display:flex;align-items:stretch;
+  overflow:hidden;
+}
+/* Each slide fills the reel */
+.reel-slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.55s cubic-bezier(0.2,0,0,1);
+}
+.reel-slide.active{opacity:1;pointer-events:auto}
+
+/* Photo fills the frame */
+.reel-img-wrap{
+  position:absolute;inset:0;
+  overflow:hidden;
+}
+.reel-img-wrap img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:block;
+  transform:scale(1.04);
+  transition:transform 6s ease;
+}
+.reel-slide.active .reel-img-wrap img{ transform:scale(1); }
+
+/* Ken Burns subtle zoom out */
+@keyframes kenBurns{from{transform:scale(1.06)}to{transform:scale(1)}}
+.reel-slide.active .reel-img-wrap img{animation:kenBurns 7s ease both}
+
+/* Gradient overlay — bottom heavy */
+.reel-img-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(8,6,4,0.92) 0%,
+    rgba(8,6,4,0.4) 38%,
+    rgba(8,6,4,0.05) 65%,
+    transparent 100%
+  );
+  pointer-events:none;
+}
+
+/* Caption area — sits over the gradient */
+.reel-caption{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:24px 28px 20px;
+  z-index:10;
+  transform:translateY(10px);
+  opacity:0;
+  transition:opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+}
+.reel-slide.active .reel-caption{
+  transform:translateY(0);
+  opacity:1;
+}
+.reel-counter{
+  font-family:var(--mono);font-size:10px;color:var(--text-muted);
+  letter-spacing:1.5px;margin-bottom:8px;
+}
+.reel-caption-text{
+  font-family:var(--serif);
+  font-size:clamp(15px,2.5vw,20px);
+  color:var(--text);
+  line-height:1.55;
+  max-width:620px;
+}
+
+/* Nav arrows */
+.reel-nav{
+  position:absolute;
+  top:50%;transform:translateY(-50%);
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(8,6,4,0.55);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);font-size:22px;
+  backdrop-filter:blur(6px);
+  transition:border-color 0.15s,color 0.15s,background 0.15s;
+  z-index:20;cursor:pointer;
+}
+.reel-nav:hover{border-color:var(--amber);color:var(--amber);background:rgba(8,6,4,0.8)}
+#reel-prev{left:14px}
+#reel-next{right:14px}
+@media(max-width:480px){.reel-nav{width:36px;height:36px;font-size:18px}#reel-prev{left:8px}#reel-next{right:8px}}
+
+/* Progress dots */
+#reel-dots{
+  position:absolute;
+  bottom:18px;right:20px;
+  display:flex;gap:5px;
+  z-index:20;
+}
+.reel-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  transition:background 0.25s,transform 0.25s;cursor:pointer;
+}
+.reel-dot.active{background:var(--amber);transform:scale(1.4)}
+
+/* Video slide special treatment */
+.reel-video-wrap{
+  position:absolute;inset:0;
+  background:#000;
+  display:flex;flex-direction:column;
+}
+.reel-video-wrap video{
+  width:100%;height:calc(100% - 72px);
+  object-fit:contain;background:#000;
+}
+.reel-video-caption{
+  height:72px;padding:10px 20px;
+  background:rgba(8,6,4,0.95);
+  border-top:1px solid var(--border-dim);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.reel-video-title{
+  font-family:var(--serif);font-size:16px;color:var(--amber);margin-bottom:3px;
+}
+.reel-video-sub{font-size:12px;color:var(--text-dim);line-height:1.4}
 
 /* ─── Lightbox ──────────────────────────────────── */
 #lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
@@ -293,6 +504,18 @@ img,video{display:block;max-width:100%}
 /* ─── World 2 specific - shelf overlay accent ────── */
 .shelf-bg-tint{position:absolute;inset:0;background:rgba(14,11,8,0.5);pointer-events:none;z-index:1}
 
+/* ─── World 4 — nav arrows position relative to section ─ */
+#world-4{ position:relative; }
+/* Center arrows in the photo zone (between HUD 48px and bar 72px) */
+#reel-prev,#reel-next{
+  top:calc(48px + (100% - 48px - 72px) / 2);
+  transform:translateY(-50%);
+  z-index:30;
+}
+#reel-dots{
+  bottom:calc(72px + 12px);
+}
+
 /* ─── World 5 - block INDIE GAME poster ────────── */
 .w5-tint{position:absolute;inset:0;background:rgba(8,6,4,0.65);pointer-events:none;z-index:1}
 
@@ -317,9 +540,6 @@ img,video{display:block;max-width:100%}
     </div>
   </div>
   <div class="hud-right">
-    <button class="hud-btn" id="btn-sound" onclick="toggleSound()" aria-label="Toggle ambient sound">
-      <span class="ms" id="sound-icon">volume_off</span>
-    </button>
     <div id="hud-progress" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);padding:4px 8px">0 / 5</div>
   </div>
 </div>
@@ -407,6 +627,17 @@ img,video{display:block;max-width:100%}
         </div>
         <div class="ai-response" id="tracer-response"></div>
       </div>
+
+      <!-- Year Diagnosis — Gemini cross-stream investigation -->
+      <div class="ai-input-area" style="margin-top:24px;padding:20px;background:var(--bg-low);border-radius:var(--radius-lg);border:1px solid var(--border-dim)">
+        <div class="ai-input-label">
+          <span class="ms">psychology</span>
+          <span>Year Diagnosis — Gemini investigates the real data</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px">Gemini reads the commit history, the hackathon record, the music arc and the life events together — and reports only what the data supports. Patterns, contradictions, evidence. The things only I can explain stay marked unexplained.</p>
+        <button class="ai-submit" id="diag-btn" onclick="runYearDiagnosis()" style="background:var(--amber);color:var(--amber-dark)">Investigate my 2026</button>
+        <div class="diag-cards" id="diag-cards"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -415,22 +646,24 @@ img,video{display:block;max-width:100%}
      WORLD 3 — THE 25-MIN KANO WALK
 ════════════════════════════════════════════════════════ -->
 <section id="world-3" class="world" role="main" aria-label="The 25-minute Kano Walk">
-  <div class="world-bg" style="background-image:url('assets/images/image_4.png')"></div>
+  <div class="world-bg" id="walk-bg" style="background-image:url('assets/images/image_4.png')"></div>
+  <div id="walk-bg2" aria-hidden="true"></div>
+  <div class="walk-tint" id="walk-tint"></div>
   <div class="world-scene" style="overflow-y:auto;padding:16px 20px">
-    <div style="max-width:720px;margin:0 auto;padding-top:20px">
-      <div style="font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px;letter-spacing:1px">25-MINUTE WALK TO PPA · KANO</div>
-      <div style="font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);color:var(--text);margin-bottom:4px">My earpiece was my best friend.</div>
-      <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Every phase of this year had its own soundtrack. Tap a chapter.</div>
+    <div style="max-width:760px;margin:0 auto;padding-top:8px">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:4px;letter-spacing:1px">25-MINUTE WALK TO PPA · KANO · EVERY WEEKDAY · EARPIECE ALWAYS IN</div>
+      <div style="font-family:var(--serif);font-size:clamp(22px,3.8vw,32px);color:var(--text);margin-bottom:4px">My earpiece was my best friend.</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">A hundred-plus songs across the year. The music moved as the year moved. Tap a phase — the road, the light and the year change with it.</div>
 
-      <div class="soundtrack-row" id="soundtrack-row"></div>
-      <div id="track-detail-container"></div>
+      <div class="phase-strip" id="phase-strip"></div>
+      <div class="phase-panel" id="phase-panel"></div>
 
       <!-- Malaria note -->
       <div style="margin-top:20px;padding:14px;border-radius:var(--radius);border:1px solid #693030;background:rgba(255,180,171,0.06);display:flex;gap:10px;align-items:flex-start">
         <span class="ms" style="color:var(--red);font-size:20px;flex-shrink:0">thermostat</span>
         <div>
           <div style="font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:4px">3× MALARIA · FIRST ILLNESS IN 6 YEARS</div>
-          <p style="font-size:13px;color:var(--text-dim);line-height:1.6">The first two months. Then a third episode. I once joked that Kano should have been called "The Land of Mosquitoes." I was not entirely joking.</p>
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.6">The first two months. Then a third episode in September. I once joked that Kano should have been called "The Land of Mosquitoes." I was not entirely joking.</p>
         </div>
       </div>
 
@@ -440,7 +673,7 @@ img,video{display:block;max-width:100%}
           <span class="ms">auto_awesome</span>
           <span>Talk to the 1 AM Room</span>
         </div>
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">The room knows everything about Caleb's 2026. Ask it anything — about the year, the music, the heat, the heartbreak, the code that broke. It'll answer as the room.</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:14px">The room knows everything about Caleb's 2026 — every phase of the year, the music, the heat, the heartbreak, the code that broke. Ask it anything. It'll answer as the room.</p>
         <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px">
           <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
             <span class="ms" id="voice-icon">mic</span>
@@ -462,13 +695,22 @@ img,video{display:block;max-width:100%}
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
-     WORLD 4 — KANO NYSC PHOTO WALL
+     WORLD 4 — KANO NYSC PHOTO REEL
 ════════════════════════════════════════════════════════ -->
-<section id="world-4" class="world" role="main" aria-label="Kano NYSC Photo Wall">
-  <div class="world-bg" style="background-image:url('assets/images/image_9.png')"></div>
-  <div class="world-scene" style="overflow-y:auto">
-    <div class="photo-grid" id="photo-grid"></div>
+<section id="world-4" class="world" role="main" aria-label="Kano NYSC Photo Reel">
+  <!-- Reel fills the entire world-scene area (between HUD and dialogue bar) -->
+  <div id="photo-reel" role="region" aria-label="NYSC photo reel">
+    <!-- Slides injected by buildPhotoReel() -->
   </div>
+  <!-- Nav arrows (outside reel so they're always reachable) -->
+  <button class="reel-nav" id="reel-prev" onclick="reelNav(-1)" aria-label="Previous photo">
+    <span class="ms">chevron_left</span>
+  </button>
+  <button class="reel-nav" id="reel-next" onclick="reelNav(1)" aria-label="Next photo">
+    <span class="ms">chevron_right</span>
+  </button>
+  <!-- Dot indicators -->
+  <div id="reel-dots" role="tablist" aria-label="Photo navigation"></div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
@@ -511,6 +753,19 @@ img,video{display:block;max-width:100%}
     </div>
   </div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════════
+     NOW-PLAYING MINI BAR (30s previews, plays in-page)
+════════════════════════════════════════════════════════ -->
+<div id="np-bar" role="region" aria-label="Now playing">
+  <img id="np-art" alt="" src="">
+  <div id="np-meta">
+    <div id="np-title">—</div>
+    <div id="np-sub">—</div>
+  </div>
+  <button id="np-toggle" onclick="npToggle()" aria-label="Play or pause preview"><span class="ms" id="np-icon">pause</span></button>
+  <button id="np-stop" onclick="npStop()" aria-label="Stop preview"><span class="ms">close</span></button>
+</div>
 
 <!-- ═══════════════════════════════════════════════════════
      DIALOGUE BAR
@@ -581,7 +836,7 @@ const WORLDS = {
   0: { loc:'WORLD 0 · 1 AM DESK · KANO → ENUGU', dialogue:'December 31, 1:00 AM. Zero hackathon wins. Zero ML offers. Still here. Click the laptop screen to step inside my 2026.', actions:[{label:'Open Laptop →',world:1}] },
   1: { loc:'WORLD 1 · INSIDE THE 4 GB LAPTOP', dialogue:'Six systems built on free-tier infrastructure from a 4 GB machine in Kano. Tap any project to see what it really was.', actions:[{label:'Empty Shelf →',world:2,cls:'btn-ghost red'},{label:'Kano Walk →',world:3,cls:'btn-ghost green'}] },
   2: { loc:'WORLD 2 · THE EMPTY TROPHY SHELF', dialogue:'Eight hackathons. Zero wins. One ML interview passed with no offer. The shelf stays empty. But the work was real.', actions:[{label:'← Laptop',world:1,cls:'btn-ghost'},{label:'Kano Walk →',world:3,cls:'btn-ghost green'}] },
-  3: { loc:'WORLD 3 · 25-MIN WALK TO PPA · KANO', dialogue:'My earpiece was my best friend on this road. The music changed every few months. The road stayed the same.', actions:[{label:'← Empty Shelf',world:2,cls:'btn-ghost red'},{label:'Photo Wall →',world:4,cls:'btn-ghost green'}] },
+  3: { loc:'WORLD 3 · 25-MIN WALK TO PPA · KANO', dialogue:'Seven phases. A hundred-plus songs. The whole year in the earpiece — tap a phase and the road changes with it.', actions:[{label:'← Empty Shelf',world:2,cls:'btn-ghost red'},{label:'Photo Wall →',world:4,cls:'btn-ghost green'}] },
   4: { loc:'WORLD 4 · KANO NYSC PHOTO WALL', dialogue:'The place I arrived not knowing if I would survive. The place I didn\'t want to leave.', actions:[{label:'← Kano Walk',world:3,cls:'btn-ghost green'},{label:'Quiet Night →',world:5,cls:'btn-ghost blue'}] },
   5: { loc:'WORLD 5 · QUIET NIGHT · ENUGU', dialogue:'The year is over. The score is still zero. But I\'m still here.', actions:[{label:'← Back to Desk',world:0,cls:'btn-ghost'}] },
 };
@@ -645,48 +900,204 @@ const HACKATHON_DETAILS = [
   { title:'Phone-Call AI Hackathon', event:'Aug–Sep 2026 · Twilio Voice AI', body:"Spent nearly a month on it. Wrestling with billing credits. Stopped pursuing it. Didn't think it would win anyway.", },
 ];
 
-const SOUNDTRACK = [
+/* ─── The Earpiece Year — real data, full library ─── */
+const GH_COMMITS = { Jan:36, Feb:17, Mar:55, Apr:36, May:1, Jun:3, Jul:26, Aug:26, Sep:72, Oct:161, Nov:143, Dec:43 };
+const SIGNAL_BY_MONTH = { Jan:3200, Feb:4100, Mar:3800, Apr:4600, May:5200, Jun:6000, Jul:6700, Aug:5400, Sep:2400, Oct:750, Nov:200, Dec:90 };
+function ytLink(artist, title){ return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(artist + ' ' + title); }
+
+const MUSIC_PHASES = [
   {
-    chip:'Jan · Emin', artist:'EMIN & JONY', song:'Камин (Fireplace)',
-    spotifyId:'057YRaQ57p70MVg4hMIIkB',
-    note:"First month in Kano. Christmas passed and no one around me noticed. I was listening to Russian ballads in a Muslim-dominated city where I arrived feeling like I was in an entirely different country.",
-    color:'#4a6fa5', light:'rgba(74,111,165,0.15)'
+    id:'jan', label:'January', months:['Jan'],
+    title:'Russian ballads at Christmas that nobody noticed',
+    vibe:'First month alone in a Muslim city, 740km from home. Christmas passed and no one around me knew. The first allawee came in. I was already applying for funding and talking about marriage. The earpiece carried the loneliness.',
+    bg:'walk_jan.jpeg', tint:'rgba(74,111,165,0.28)', accent:'#7da3d6',
+    filter:'saturate(0.7) brightness(0.82) contrast(1.05) hue-rotate(185deg)',
+    notes:['Found my PPA on Jan 1; first allawee Jan 2','Applied for innovation funding with a company idea','Marriage conversations with his girlfriend — a whole future home planned','Completed a Master\'s application by Jan 30','36 GitHub commits — the year started moving'],
+    songs:[
+      ['EMIN & JONY','Камин (Fireplace)'],
+      ['EMIN','Let Me Be Your Fantasy'],
+      ['Elevation Worship','So Be It'],
+      ['Bethel Music','Raise a Hallelujah'],
+      ['Jenn Johnson','Goodness of God'],
+    ],
   },
   {
-    chip:'Feb–Mar · Sia', artist:'Sia', song:'Bird Set Free',
-    spotifyId:'5ocP1cIe1dOc9A0q1MDNl2',
-    note:"Building my personal site in February. Rewriting my CV. Sending applications to ML and AI engineering roles, watching Lagos onsite jobs pass me by from 740km away.",
-    color:'#8e6bbf', light:'rgba(142,107,191,0.15)'
+    id:'feb', label:'February–March', months:['Feb','Mar'],
+    title:'Faded-era synth walls and Bird Set Free',
+    vibe:'Alan Walker and Sia on loop. Portfolio launched Feb 14. Fever twice. Presiding Officer at a Kano polling unit in February. Scholarship rejection in March, laptop locked away till the 30th. The music was big and cinematic because the months were heavy and uncertain.',
+    bg:'walk_feb.jpeg', tint:'rgba(142,107,191,0.26)', accent:'#a98fd0',
+    filter:'saturate(0.85) brightness(0.86) contrast(1.08) hue-rotate(255deg)',
+    notes:['Portfolio live Feb 14 — calebudeibom.vercel.app','Phone screen died; got a new one','Election duty: Presiding Officer, Kano Municipal','Retreat on Feb 22','Scholarship turned him down Mar 5','Laptop inaccessible Mar 12–30','72 commits across the two months'],
+    songs:[
+      ['Alan Walker','Faded'],
+      ['Alan Walker','Alone'],
+      ['Alan Walker','Sing Me to Sleep'],
+      ['Alan Walker','Darkside'],
+      ['Alan Walker','On My Way'],
+      ['Alan Walker','Lily'],
+      ['Sia','Bird Set Free'],
+      ['Sia','Unstoppable'],
+      ['David Guetta ft. Sia','Titanium'],
+      ['Sia','Cheap Thrills'],
+      ['Sia','Chandelier'],
+      ['Sia','Elastic Heart'],
+      ['Sia','Courage to Change'],
+      ['Sia','Never Give Up'],
+      ['Hillsong UNITED','Who You Say I Am'],
+      ['Kari Jobe','Revelation Song'],
+    ],
   },
   {
-    chip:'Apr–May · Lana Del Rey', artist:'Lana Del Rey', song:'Summertime Sadness',
-    spotifyId:'33CeM8NI7tfrNgciVOFMoo',
-    note:"On repeat walking to the PPA in the heat. Something about that sadness was honest. It wasn't hopeless — it was full. The year felt that way too.",
-    color:'#c4724e', light:'rgba(196,114,78,0.15)'
+    id:'apr', label:'April–May', months:['Apr','May'],
+    title:'Summertime Sadness — honest sadness, full not hopeless',
+    vibe:'Lana Del Rey, all of her. The ten-hour coding day happened in May. The dataset got deleted, the ML hackathon died, the commits fell to nearly nothing. Something about that sadness was honest. It wasn\'t hopeless — it was full. The year felt that way too.',
+    bg:'walk_apr.jpeg', tint:'rgba(196,114,78,0.26)', accent:'#d99a72',
+    filter:'saturate(0.9) brightness(0.85) contrast(1.06) hue-rotate(-12deg) sepia(0.15)',
+    notes:['DualTrack shared Apr 1','LinkedIn posting began Apr 21','The ten-hour coding day — May 23','Stanford ML lectures — "back to being a computer scientist"','The ML hackathon dataset deleted mid-training. Never submitted.','4 commits in two months. The data felt it before I said it.'],
+    songs:[
+      ['Lana Del Rey','Summertime Sadness'],
+      ['Lana Del Rey','Young and Beautiful'],
+      ['Lana Del Rey','Video Games'],
+      ['Lana Del Rey','Born to Die'],
+      ['Lana Del Rey','Blue Jeans'],
+      ['Lana Del Rey','Ride'],
+      ['Lana Del Rey','West Coast'],
+      ['Lana Del Rey','Ultraviolence'],
+      ['Lana Del Rey','Doin\' Time'],
+      ['Lana Del Rey','Say Yes to Heaven'],
+      ['Lana Del Rey','Take Me Home, Country Roads'],
+      ['Cody Carnes','Run to the Father'],
+      ['Jenn Johnson','You\'re Gonna Be OK'],
+    ],
   },
   {
-    chip:'Jun–Jul · Afrobeats', artist:'Victony & Tempoe', song:'Soweto',
-    spotifyId:'7p85HOOjg1q3lqKovxeiOC',
-    note:"I passed an AI Engineer interview in late June. Never got the offer. The music shifted anyway. I started becoming accustomed to Kano. Became NEMA CDS PRO in March, president in July.",
-    color:'#5a9e6f', light:'rgba(90,158,111,0.15)'
+    id:'jun', label:'June–July', months:['Jun','Jul'],
+    title:'The playlist turned African — and the signal peaked',
+    vibe:'Western top songs flowing into Afrobeats. Passed an AI Engineer interview June 30 — never got the offer. WTO rejection July 1. Deployed the resume screener July 11. Became CDS president. Messages with his girlfriend peaked at 6,700+ in July. The music matched the momentum.',
+    bg:'walk_jun.jpeg', tint:'rgba(90,158,111,0.24)', accent:'#8fd0a2',
+    filter:'saturate(1.1) brightness(0.9) contrast(1.05) hue-rotate(75deg)',
+    notes:['Exams began — he was exam officer','Feelings for a close friend confessed in June; the hardest month','CDS president by mid-July','WTO rejection July 1','Resume screener deployed July 11','52 commits as the comeback started'],
+    songs:[
+      ['Maroon 5','Memories'],
+      ['Sam Smith','Fire On Fire'],
+      ['Shawn Mendes & Camila Cabello','Señorita'],
+      ['Coldplay','Hymn for the Weekend'],
+      ['Victony & Tempoe','Soweto'],
+      ['Victony','Kolomental'],
+      ['Victony','My Darling'],
+      ['Ayra Starr','Rush'],
+      ['Ayra Starr','Bloody Samaritan'],
+      ['Ayra Starr','Sability'],
+      ['Davido ft. Fave','KANTE'],
+      ['Davido ft. Omah Lay','With You'],
+      ['Joeboy','Sip (Alcohol)'],
+      ['Joeboy','Baby'],
+      ['Rema','Lady'],
+      ['Rema','Ginger Me'],
+      ['Rema','Woman'],
+      ['Brian Johnson','One Thing Remains'],
+      ['Cody Carnes','Christ Be Magnified'],
+    ],
   },
   {
-    chip:'Aug–Sep · Omah Lay', artist:'Omah Lay', song:'understand',
-    spotifyId:'0pqHcWFKFK4bf7sGan90P0',
-    note:"The relationship was nearing its end. I could feel it in September. These songs kept finding me on the walk.",
-    color:'#9e5a5a', light:'rgba(158,90,90,0.15)'
+    id:'aug', label:'August–September', months:['Aug','Sep'],
+    title:'Omah Lay, malaria, a birthday, and the end',
+    vibe:'Full Afrobeats and Omah Lay dominant. A cousin died August 1. Malaria with injections in September. Birthday September 9. First Meta ad September 19. On September 26 the relationship ended — and the heartbreak songs arrived like they had been waiting.',
+    bg:'walk_aug.jpeg', tint:'rgba(158,90,90,0.30)', accent:'#d98f8f',
+    filter:'saturate(0.95) brightness(0.78) contrast(1.1) hue-rotate(-8deg)',
+    notes:['Prompt engineering seminar for CDS members — Aug 20','Cousin died Aug 1','Malaria, injections — Sep 3–4','Growth Playbook live Sep 10','First Meta ad Sep 19 — nine reached checkout, none bought','September 26: the relationship ended','98 commits — the ramp-up was underway'],
+    songs:[
+      ['Omah Lay','Understand'],
+      ['Omah Lay','Holy Ghost'],
+      ['Omah Lay','Bad Influence'],
+      ['Omah Lay','Don\'t Love Me'],
+      ['Omah Lay','Lo Lo'],
+      ['Omah Lay','reason'],
+      ['Omah Lay','Damn'],
+      ['Omah Lay','attention'],
+      ['Bella Shmurda & Omah Lay','Philo'],
+      ['Olamide ft. Omah Lay','Infinity'],
+      ['Kaestyle & Omah Lay','My Dealer'],
+      ['Ayra Starr','Last Heartbreak Song'],
+      ['Ayra Starr','Rhythm & Blues'],
+      ['Ayra Starr','Heaven Baby'],
+      ['Victony','OHEMA'],
+      ['Kari Jobe','The Blessing'],
+      ['Tiffany Hudson','Worthy of It All'],
+      ['__BREAK__','AFTER SEPTEMBER 26'],
+      ['Faouzia','UNETHICAL'],
+      ['Tom Odell','Another Love'],
+      ['Lewis Capaldi','Someone You Loved'],
+      ['Lewis Capaldi','Before You Go'],
+      ['Passenger','Let Her Go'],
+      ['Billie Eilish & Khalid','lovely'],
+      ['Calum Scott','You Are The Reason'],
+      ['Paloma Faith','Only Love Can Hurt Like This'],
+      ['Duncan Laurence','Arcade'],
+      ['Adele','Someone Like You'],
+      ['Alec Benjamin','Let Me Down Slowly'],
+      ['Skylar Grey','Coming Home, Pt. II'],
+      ['Alex Warren','Ordinary'],
+      ['Ruelle ft. Fleurie','Carry You'],
+      ['Imagine Dragons','Demons'],
+      ['Imagine Dragons','Bad Liar'],
+    ],
   },
   {
-    chip:'Oct · Soso', artist:'Omah Lay', song:'soso',
-    spotifyId:'1wADwLSkYhrSmy4vdy6BRn',
-    note:"October. CDS picnic October 17 — my send-off. I sang Da'iman in Hausa. The same guy who arrived not knowing if he'd survive here, singing in Hausa at his farewell. Soso was on repeat after.",
-    color:'#6b6b9e', light:'rgba(107,107,158,0.15)'
+    id:'oct', label:'October', months:['Oct'],
+    title:'Soso on repeat — and Hausa in my mouth',
+    vibe:'The healing month. Final clearance done. One chess lesson a day. And on October 17, at the CDS send-off picnic, the guy who arrived not speaking a word of Hausa sang Da\'iman in Hausa in front of everyone. Soso played after that like a prayer.',
+    bg:'walk_oct.jpeg', tint:'rgba(107,107,158,0.26)', accent:'#9d9dd4',
+    filter:'saturate(0.9) brightness(0.8) contrast(1.08) hue-rotate(225deg)',
+    notes:['12th and final monthly clearance — Oct 2','CDS send-off picnic — Oct 17','Sang Da\'iman in Hausa','Slowly accepting the breakup','161 commits — the best coding month of the year'],
+    songs:[
+      ['Omah Lay','soso'],
+      ['Omah Lay','Damn'],
+      ['Omah Lay','reason'],
+      ['Khaid','Anabella'],
+      ['Khaid & Boy Spyce','Carry Me Go'],
+      ['AV','Confession'],
+      ['AV','Big Thug Boys'],
+      ['Chella','My Darling'],
+      ['Camidoh','Sugarcane Remix'],
+      ['Fave','Baby Riddim'],
+      ['Tiwa Savage','Koroba'],
+      ['Tiwa Savage & Duncan Mighty','Lova Lova'],
+      ['Burna Boy','Odogwu'],
+      ['Burna Boy ft. Ed Sheeran','For My Hand'],
+      ['Abdul Hassan','Abadan Da\'iman'],
+      ['Tiffany Hudson','Glory'],
+      ['Cody Carnes','The Cross'],
+    ],
   },
   {
-    chip:'Dec · Mary Go Round', artist:'Omah Lay', song:'MARY GO ROUND',
-    spotifyId:'0v97Gm97RYkKypaak0ZKA1',
-    note:"POP day, November. NYSC certificate in hand. Back in Enugu. Brian & Jenn Johnson, Tiffany Hudson through December. And right now, on the last night of 2026: Mary Go Round.",
-    color:'#FFB972', light:'rgba(255,185,114,0.15)'
+    id:'nov', label:'November–December', months:['Nov','Dec'],
+    title:'Worship on the way home',
+    vibe:'POP day. Certificate in hand, saluting. A night bus through Abuja, Enugu at 2:15 AM, the family parlour by morning. Worship music took the front seat — Jenn Johnson, Brian Johnson, Tiffany Hudson, Hillsong, Kari Jobe, Cody Carnes. On December 31 at 1 AM: Mary Go Round.',
+    bg:'walk_dec.jpeg', tint:'rgba(255,185,114,0.20)', accent:'#FFB972',
+    filter:'saturate(0.95) brightness(0.88) contrast(1.04)',
+    notes:['POP day — certificate in hand','Home by Nov 3, 7:23 AM. Family surprised.','Led prayer Nov 19','186 commits across the two closing months','December 31, 1 AM — entering one more challenge'],
+    songs:[
+      ['Jenn & Brian Johnson','God of Revival'],
+      ['Jenn Johnson','You\'re Gonna Be OK'],
+      ['Brian Johnson','Raise a Hallelujah'],
+      ['Bethel Music','No Longer Slaves'],
+      ['Tiffany Hudson','Glory'],
+      ['Tiffany Hudson','Worthy of It All'],
+      ['Hillsong Worship','What a Beautiful Name'],
+      ['Hillsong UNITED','Oceans'],
+      ['Hillsong UNITED','So Will I'],
+      ['Kari Jobe','Forever'],
+      ['Kari Jobe','Healer'],
+      ['Cody Carnes','Til the End of Time'],
+      ['Terry MacAlmon','Oh The Glory of His Presence'],
+      ['Jesus Culture','Unstoppable Love'],
+      ['Michael Iskander','Psalm 91: A Brother\'s Lament'],
+      ['JAY-Z ft. Mr Hudson','Young Forever'],
+      ['K\'NAAN','Wavin\' Flag'],
+      ['AURORA','Queendom'],
+      ['Omah Lay','MARY GO ROUND'],
+    ],
   },
 ];
 
@@ -743,6 +1154,7 @@ function goWorld(n) {
   visitedWorlds.add(n);
   updateHUD(n);
   updateDialogue(n);
+  if(n === 4) { reelIdx = 0; goReelSlide(0); }
   if(n === 5) drawPulseChart();
 }
 
@@ -827,130 +1239,394 @@ function buildShelfGrid() {
 }
 
 /* ════════════════════════════════════════════════════════
-   BUILD WORLD 3: SOUNDTRACK
+   BUILD WORLD 3: THE EARPIECE YEAR (phase-driven)
 ════════════════════════════════════════════════════════ */
-function buildSoundtrack() {
-  const row = document.getElementById('soundtrack-row');
-  const container = document.getElementById('track-detail-container');
-  SOUNDTRACK.forEach((t, i) => {
-    const chip = document.createElement('button');
-    chip.className = 'track-chip';
-    chip.textContent = t.chip;
-    chip.setAttribute('aria-label', `Play: ${t.song} by ${t.artist}`);
-    chip.onclick = () => toggleTrack(i);
-    row.appendChild(chip);
-  });
+let activePhaseIdx = 0;
 
-  SOUNDTRACK.forEach((t, i) => {
-    const detail = document.createElement('div');
-    detail.className = 'track-detail';
-    detail.id = 'track-'+i;
-    // Spotify embed iframe — plays 30s preview directly on page, no account needed
-    const embedUrl = `https://open.spotify.com/embed/track/${t.spotifyId}?utm_source=generator&theme=0`;
-    detail.innerHTML = `
-      <div class="track-artist">${t.artist}</div>
-      <div class="track-song">${t.song}</div>
-      <p class="track-note">${t.note}</p>
-      <div class="spotify-player" style="margin-top:14px;border-radius:12px;overflow:hidden">
-        <iframe
-          id="spotify-frame-${i}"
-          src="${embedUrl}"
-          width="100%"
-          height="80"
-          frameborder="0"
-          allowtransparency="true"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-          title="${t.song} by ${t.artist} — Spotify player"
-        ></iframe>
-      </div>
-      <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text-muted)">
-        Plays directly on this page via Spotify • No account required for 30s previews
-      </div>
-    `;
-    container.appendChild(detail);
+function buildMusicPhases() {
+  const strip = document.getElementById('phase-strip');
+  strip.innerHTML = '';
+  MUSIC_PHASES.forEach((p, i) => {
+    const chip = document.createElement('button');
+    chip.className = 'phase-chip' + (i === 0 ? ' active' : '');
+    chip.textContent = p.label;
+    chip.setAttribute('aria-label', 'Show the music of ' + p.label);
+    chip.onclick = () => selectPhase(i);
+    strip.appendChild(chip);
   });
+  selectPhase(0);
 }
 
-function toggleTrack(i) {
-  const chips = document.querySelectorAll('.track-chip');
-  const details = document.querySelectorAll('.track-detail');
-  const t = SOUNDTRACK[i];
-  const w3bg = document.querySelector('#world-3 .world-bg');
+function phaseStats(p) {
+  const commits = p.months.reduce((s,m)=>s+(GH_COMMITS[m]||0),0);
+  const sig = p.months.reduce((s,m)=>s+(SIGNAL_BY_MONTH[m]||0),0)/p.months.length;
+  return { commits, sig: Math.round(sig) };
+}
 
-  if(activeTrackIdx === i) {
-    // Close
-    chips[i].classList.remove('active');
-    details[i].classList.remove('open');
-    activeTrackIdx = -1;
-    // Reset world atmosphere
-    if(w3bg) { w3bg.style.filter = ''; w3bg.style.transition = 'filter 1s'; }
-    document.documentElement.style.setProperty('--track-accent', '');
-  } else {
-    // Close previous
-    if(activeTrackIdx >= 0) {
-      chips[activeTrackIdx].classList.remove('active');
-      details[activeTrackIdx].classList.remove('open');
+function selectPhase(i) {
+  const chips = document.querySelectorAll('.phase-chip');
+  chips.forEach(c => c.classList.remove('active'));
+  if(chips[i]) chips[i].classList.add('active');
+  activePhaseIdx = i;
+  npRowEl = null;
+  const p = MUSIC_PHASES[i];
+  const st = phaseStats(p);
+
+  // ── Atmosphere: tint, filter, accent, optional Stitch bg swap ──
+  const world = document.getElementById('world-3');
+  world.style.setProperty('--walk-filter', p.filter);
+  world.style.setProperty('--phase-accent', p.accent);
+  const tint = document.getElementById('walk-tint');
+  tint.style.background = `linear-gradient(160deg, ${p.tint} 0%, transparent 55%, ${p.tint} 100%)`;
+  // Stitch background probe — crossfades in if the file exists
+  const layer2 = document.getElementById('walk-bg2');
+  const probe = new Image();
+  probe.onload = () => {
+    layer2.style.backgroundImage = `url('assets/images/${p.bg}')`;
+    layer2.style.opacity = '1';
+  };
+  probe.onerror = () => { layer2.style.opacity = '0'; };
+  probe.src = 'assets/images/' + p.bg;
+
+  // ── HUD + dialogue ──
+  document.getElementById('hud-loc').textContent = 'WORLD 3 · THE WALK · ' + p.label.toUpperCase();
+  document.getElementById('dialogue-text').textContent = p.title + '.';
+
+  // ── Panel ──
+  const panel = document.getElementById('phase-panel');
+  let songsHtml = '<div class="songs-title">WHAT WAS IN THE EARPIECE — ' + p.label.toUpperCase() + '</div>';
+  PHASE_SONGS = [];
+  let breakLabel = null;
+  p.songs.forEach(s => {
+    if(s[0] === '__BREAK__') { breakLabel = s[1]; return; }
+    if(breakLabel) {
+      songsHtml += `<div class="song-group-label">${breakLabel}</div>`;
+      breakLabel = null;
     }
-    // Open new
-    chips[i].classList.add('active');
-    details[i].classList.add('open');
-    activeTrackIdx = i;
-    // Shift world atmosphere to match track mood color
-    if(w3bg && t.color) {
-      w3bg.style.transition = 'filter 1.5s ease';
-      // Each track has its own hue — shift the background accordingly
-      const hueMap = {
-        '#4a6fa5': 'hue-rotate(180deg) saturate(1.2)',     // Jan: cool blue
-        '#8e6bbf': 'hue-rotate(270deg) saturate(1.1)',     // Feb-Mar: purple
-        '#c4724e': 'hue-rotate(20deg) saturate(1.3) brightness(0.9)',  // Apr-May: warm amber
-        '#5a9e6f': 'hue-rotate(90deg) saturate(1.2)',      // Jun-Jul: green
-        '#9e5a5a': 'hue-rotate(350deg) saturate(1.3) brightness(0.85)', // Aug-Sep: red
-        '#6b6b9e': 'hue-rotate(240deg) saturate(1.1) brightness(0.85)', // Oct: indigo
-        '#FFB972': 'hue-rotate(30deg) saturate(0.9) brightness(1.05)',  // Dec: warm
-      };
-      w3bg.style.filter = hueMap[t.color] || '';
-    }
-    // Scroll detail into view
-    setTimeout(() => details[i].scrollIntoView({ behavior:'smooth', block:'nearest' }), 100);
-  }
+    const idx = PHASE_SONGS.length;
+    PHASE_SONGS.push({ a: s[0], t: s[1] });
+    songsHtml += `<button type="button" class="song-row" onclick="playSong(${idx})" aria-label="Play preview: ${s[1]} by ${s[0]}">
+      <span class="ms song-ico" aria-hidden="true">play_arrow</span>
+      <span class="song-title">${s[1]}</span>
+      <span class="song-artist">${s[0]}</span>
+    </button>`;
+  });
+  panel.innerHTML = `
+    <div class="phase-kicker">${p.label.toUpperCase()} · THE EARPIECE YEAR</div>
+    <div class="phase-title">${p.title}</div>
+    <p class="phase-vibe">${p.vibe}</p>
+    <div class="phase-notes">
+      <div class="phase-notes-title">WHAT THE YEAR WAS DOING</div>
+      <ul class="phase-notes" style="margin:0">${p.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+    </div>
+    ${songsHtml}
+    <div class="stat-row">
+      <div class="stat-chip"><span class="stat-num">${st.commits}</span><span class="stat-label">GITHUB COMMITS</span></div>
+      <div class="stat-chip"><span class="stat-num">${st.sig.toLocaleString()}</span><span class="stat-label">AVG. MESSAGES / MONTH</span></div>
+      <div class="stat-chip"><span class="stat-num">${p.songs.filter(s=>s[0]!=='__BREAK__').length}</span><span class="stat-label">SONGS LOGGED</span></div>
+    </div>
+  `;
 }
 
 /* ════════════════════════════════════════════════════════
-   BUILD WORLD 4: PHOTO WALL
+   IN-PAGE PREVIEWS — iTunes 30s clips, no API key needed
 ════════════════════════════════════════════════════════ */
-function buildPhotoWall() {
-  const grid = document.getElementById('photo-grid');
-  lightboxPhotos = [];
+let PHASE_SONGS = [];
+let npAudio = null;
+let npRowEl = null;
+const itunesCache = new Map();
 
-  // Video card first
-  const videoCard = document.createElement('div');
-  videoCard.className = 'video-card';
-  videoCard.innerHTML = `
-    <video controls preload="metadata" poster="assets/images/image_11.png">
-      <source src="assets/video/picnic_singing.mp4" type="video/mp4">
-      Your browser doesn't support HTML5 video.
-    </video>
-    <div class="video-caption">
-      <div class="video-title">Da'iman (Hausa) — October 17 Picnic</div>
-      The same person who arrived in Kano not speaking a word of Hausa, singing in Hausa at his CDS send-off picnic.
-    </div>
-  `;
-  grid.appendChild(videoCard);
+function resetSongRows() {
+  document.querySelectorAll('.song-row.playing').forEach(r => r.classList.remove('playing'));
+  npRowEl = null;
+}
 
-  PHOTOS.forEach((p, i) => {
-    lightboxPhotos.push(p);
-    const fig = document.createElement('figure');
-    fig.className = 'photo-card';
-    fig.setAttribute('role','button');
-    fig.setAttribute('tabindex','0');
-    fig.setAttribute('aria-label', p.caption);
-    fig.innerHTML = `<img src="${p.src}" alt="${p.caption}" loading="lazy"><figcaption>${p.caption.substring(0, 60)}${p.caption.length > 60 ? '...' : ''}</figcaption>`;
-    fig.onclick = () => openLightbox(i);
-    fig.onkeydown = e => { if(e.key==='Enter'||e.key===' ') openLightbox(i); };
-    grid.appendChild(fig);
+function setNpIcon(name) { document.getElementById('np-icon').textContent = name; }
+
+async function itunesLookup(s) {
+  const key = s.a + '|' + s.t;
+  if(itunesCache.has(key)) return itunesCache.get(key);
+  const url = 'https://itunes.apple.com/search?media=music&entity=song&limit=5&term=' +
+    encodeURIComponent(s.a + ' ' + s.t);
+  const res = await fetch(url);
+  if(!res.ok) throw new Error('lookup failed');
+  const j = await res.json();
+  const results = j.results || [];
+  const primary = s.a.split('&')[0].split(' ft')[0].toLowerCase().trim();
+  const pick = results.find(x =>
+    (x.artistName || '').toLowerCase().includes(primary) &&
+    (x.trackName  || '').toLowerCase().includes(s.t.replace(/[^\w\s'’]/g,'').slice(0, 10).toLowerCase())
+  ) || results.find(x => (x.artistName || '').toLowerCase().includes(primary)) || results[0];
+  if(!pick || !pick.previewUrl) throw new Error('no preview');
+  const meta = {
+    preview: pick.previewUrl,
+    art: (pick.artworkUrl100 || '').replace('100x100', '160x160'),
+    artist: pick.artistName || s.a,
+    title: pick.trackName || s.t,
+  };
+  itunesCache.set(key, meta);
+  return meta;
+}
+
+function npFill(meta) {
+  document.getElementById('np-title').textContent = meta.title;
+  document.getElementById('np-sub').textContent = meta.artist + ' · 30-second preview';
+  const art = document.getElementById('np-art');
+  if(meta.art) { art.src = meta.art; art.style.display = 'block'; }
+}
+
+async function playSong(i) {
+  const rows = Array.from(document.querySelectorAll('#phase-panel .song-row'));
+  const row = rows[i];
+  const s = PHASE_SONGS[i];
+  if(!row || !s) return;
+
+  // Same row tapped again → toggle play/pause
+  if(npRowEl === row && npAudio) {
+    if(npAudio.paused) { npAudio.play(); row.classList.add('playing'); }
+    else { npAudio.pause(); row.classList.remove('playing'); }
+    return;
+  }
+
+  resetSongRows();
+  row.classList.add('playing');
+  document.getElementById('np-bar').classList.add('open');
+  document.getElementById('np-title').textContent = s.t;
+  document.getElementById('np-sub').textContent = s.a + ' · loading preview…';
+  document.getElementById('np-art').style.display = 'none';
+
+  try {
+    const meta = await itunesLookup(s);
+    if(npAudio) { npAudio.pause(); npAudio.src = ''; }
+    npAudio = new Audio(meta.preview);
+    npAudio.play();
+    npRowEl = row;
+    npFill(meta);
+    npAudio.onplay  = () => setNpIcon('pause');
+    npAudio.onpause = () => setNpIcon('play_arrow');
+    npAudio.onended  = () => { row.classList.remove('playing'); setNpIcon('play_arrow'); npRowEl = null; };
+  } catch(e) {
+    // Preview unavailable → fall back to a YouTube search for that exact song
+    window.open(ytLink(s.a, s.t), '_blank', 'noopener');
+    row.classList.remove('playing');
+    document.getElementById('np-bar').classList.remove('open');
+  }
+}
+
+function npToggle() {
+  if(!npAudio) return;
+  if(npAudio.paused) npAudio.play(); else npAudio.pause();
+}
+
+function npStop() {
+  if(npAudio) { npAudio.pause(); npAudio.src = ''; }
+  npAudio = null;
+  document.getElementById('np-bar').classList.remove('open');
+  resetSongRows();
+}
+
+/* ════════════════════════════════════════════════════════
+   YEAR DIAGNOSIS — Gemini cross-stream investigation
+════════════════════════════════════════════════════════ */
+function buildDiagnosisPrompt() {
+  const musicArc = MUSIC_PHASES.map(p =>
+    `${p.label}: ${p.songs.filter(s=>s[0]!=='__BREAK__').length} songs logged; anchor artists: ${
+      [...new Set(p.songs.filter(s=>s[0]!=='__BREAK__').map(s=>s[0]))].slice(0,4).join(', ')
+    }; that period in one line: ${p.title}`).join('\n');
+  const lifeArc = MUSIC_PHASES.map(p => `${p.label}: ${p.notes.join(' | ')}`).join('\n');
+  return `Investigate this developer's 2026. All data is real.
+
+GITHUB COMMITS BY MONTH (619 total):
+${Object.entries(GH_COMMITS).map(([m,v])=>`${m}: ${v}`).join(', ')}
+
+CONNECTION SIGNAL (messages with his girlfriend, monthly proxy):
+${Object.entries(SIGNAL_BY_MONTH).map(([m,v])=>`${m}: ${v}`).join(', ')}
+The relationship ended September 26.
+
+HACKATHONS (8 entered, 0 won):
+${HACKATHONS.map(h=>`${h.name} (${h.event})`).join('; ')}
+
+MUSIC ARC:
+${musicArc}
+
+LIFE TIMELINE:
+${lifeArc}
+
+Cross-read these streams. Report ONLY what the data supports.`;
+}
+
+function parseDiagnosis(text) {
+  const findings = [];
+  const re = /\[(PATTERN|CONTRADICTION|EVIDENCE|UNEXPLAINED)\]([^\[]*)/g;
+  let m;
+  while((m = re.exec(text)) !== null) {
+    const body = m[2].replace(/^[\s:–-]+/, '').replace(/\s+$/,'').trim();
+    if(body) findings.push({ tag: m[1], body });
+  }
+  if(!findings.length && text.trim()) findings.push({ tag:'EVIDENCE', body: text.trim() });
+  return findings;
+}
+
+async function runYearDiagnosis() {
+  const btn = document.getElementById('diag-btn');
+  const cards = document.getElementById('diag-cards');
+  btn.disabled = true;
+  btn.textContent = 'Investigating…';
+  cards.innerHTML = '<div class="ai-response visible loading" style="margin:0">Reading commits, music, messages and events together…</div>';
+  const sys = `You are the Year Diagnosis engine — an investigator reading one developer's real 2026 data streams together (GitHub commits, a message-count proxy for his relationship, hackathon record, music arc, life timeline).
+
+Rules:
+- Report only findings grounded in the provided data. Quote the numbers.
+- Distinguish strictly: [EVIDENCE] = what the data proves; [PATTERN] = what multiple streams suggest together; [CONTRADICTION] = where his ambitions and his data disagree; [UNEXPLAINED] = where only he could explain the cause.
+- Never invent psychological causes. Correlation across streams may be named, never explained as fact.
+- 6 to 8 findings. Each 25–45 words. Plain, specific, human. No corporate phrases. No emoji.
+- Output ONLY lines in this exact format, one per finding:
+[PATTERN] text…
+[CONTRADICTION] text…
+[EVIDENCE] text…
+[UNEXPLAINED] text…`;
+  try {
+    const text = await callGemini(buildDiagnosisPrompt(), sys);
+    const findings = parseDiagnosis(text);
+    cards.innerHTML = findings.map(f => `
+      <div class="diag-card" data-tag="${f.tag}">
+        <div class="diag-card-tag">${f.tag}</div>
+        <div class="diag-card-text">${f.body}</div>
+      </div>`).join('');
+  } catch(e) {
+    cards.innerHTML = `<div class="ai-response visible" style="margin:0">Error: ${e.message}</div>`;
+  }
+  btn.disabled = false;
+  btn.textContent = 'Investigate my 2026';
+}
+
+/* ════════════════════════════════════════════════════════
+   BUILD WORLD 4: PHOTO REEL (cinematic slideshow)
+════════════════════════════════════════════════════════ */
+let reelIdx = 0;
+const REEL_ITEMS = [
+  // Video first — special slide type
+  { type:'video', src:'assets/video/picnic_singing.mp4', poster:'assets/images/image_11.png',
+    title:"Da'iman (Hausa) — October 17 Picnic",
+    sub:'The same person who arrived in Kano not speaking a word of Hausa, singing in Hausa at his CDS send-off picnic.' },
+  // Photos
+  { type:'photo', src:'assets/photos/bauchi_camp.jpeg',
+    caption:'Bauchi NYSC camp, December 2025. The beginning. I arrived not knowing if I would survive a year here.' },
+  { type:'photo', src:'assets/photos/ppa_portrait.jpeg',
+    caption:"At my PPA desk in Kano. That's the shirt I wore most of 2026. The computer room became my responsibility. Then the exam office too." },
+  { type:'photo', src:'assets/photos/ppa_portrait2.jpeg',
+    caption:"Thinking. PPA, Kano. The 8-to-4 schedule became 11-to-3 by the end. I stopped fighting it." },
+  { type:'photo', src:'assets/photos/cds_members.jpeg',
+    caption:'Some of my NEMA CDS members. I became PRO in March. President in July.' },
+  { type:'photo', src:'assets/photos/cds_group.jpeg',
+    caption:'The full NEMA CDS group. These people made the Thursdays survivable.' },
+  { type:'photo', src:'assets/photos/cds_cat.jpeg',
+    caption:'The cat that disrupted our CDS meeting. Nobody had an explanation. We just kept going.' },
+  { type:'photo', src:'assets/photos/picnic_group.jpeg',
+    caption:"CDS picnic, October 17. My send-off. I didn't want to leave anymore." },
+  { type:'photo', src:'assets/photos/picnic_group2.jpeg',
+    caption:'The picnic table. Kano heat. Yellow flowers. Goodbye.' },
+  { type:'photo', src:'assets/photos/picnic_personal.jpeg',
+    caption:"At the picnic. I sang Da'iman in Hausa that day. I arrived not speaking a word of it." },
+  { type:'photo', src:'assets/photos/pop_ppa_staff.jpeg',
+    caption:'POP day. My PPA staff presenting my certificate of national service. They actually liked me.' },
+  { type:'photo', src:'assets/photos/pop_day.jpeg',
+    caption:'POP day, November 2026. NYSC khaki. Certificate in hand. Saluting. I made it out.' },
+];
+
+function buildPhotoReel() {
+  const reel = document.getElementById('photo-reel');
+  const dots = document.getElementById('reel-dots');
+  reel.innerHTML = '';
+  dots.innerHTML = '';
+
+  REEL_ITEMS.forEach((item, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'reel-slide' + (i === 0 ? ' active' : '');
+    slide.setAttribute('role', 'tabpanel');
+    slide.setAttribute('aria-label', `Slide ${i+1} of ${REEL_ITEMS.length}`);
+
+    if(item.type === 'video') {
+      slide.innerHTML = `
+        <div class="reel-video-wrap">
+          <video controls preload="metadata" poster="${item.poster}">
+            <source src="${item.src}" type="video/mp4">
+          </video>
+          <div class="reel-video-caption">
+            <div class="reel-video-title">${item.title}</div>
+            <div class="reel-video-sub">${item.sub}</div>
+          </div>
+        </div>`;
+    } else {
+      slide.innerHTML = `
+        <div class="reel-img-wrap">
+          <img src="${item.src}" alt="${item.caption}" loading="${i < 3 ? 'eager' : 'lazy'}">
+        </div>
+        <div class="reel-caption">
+          <div class="reel-counter">${String(i).padStart(2,'0')} / ${String(REEL_ITEMS.length-1).padStart(2,'0')}</div>
+          <p class="reel-caption-text">${item.caption}</p>
+        </div>`;
+    }
+    reel.appendChild(slide);
+
+    // Dot
+    const dot = document.createElement('button');
+    dot.className = 'reel-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('role','tab');
+    dot.setAttribute('aria-label', `Go to slide ${i+1}`);
+    dot.onclick = () => goReelSlide(i);
+    dots.appendChild(dot);
   });
 }
+
+function goReelSlide(idx) {
+  const slides = document.querySelectorAll('.reel-slide');
+  const dots = document.querySelectorAll('.reel-dot');
+  if(idx < 0 || idx >= slides.length) return;
+
+  // Pause any playing video on the outgoing slide
+  const outgoing = slides[reelIdx];
+  const vid = outgoing && outgoing.querySelector('video');
+  if(vid) vid.pause();
+
+  slides[reelIdx].classList.remove('active');
+  dots[reelIdx].classList.remove('active');
+  reelIdx = idx;
+  slides[reelIdx].classList.add('active');
+  dots[reelIdx].classList.add('active');
+
+  // Update dialogue bar for last slide
+  const isLast = reelIdx === REEL_ITEMS.length - 1;
+  if(isLast) {
+    document.getElementById('dialogue-text').textContent =
+      "The place I arrived not knowing if I would survive. The place I didn't want to leave.";
+  } else {
+    document.getElementById('dialogue-text').textContent =
+      `${reelIdx + 1} of ${REEL_ITEMS.length} — swipe or use the arrows`;
+  }
+}
+
+function reelNav(dir) {
+  goReelSlide((reelIdx + dir + REEL_ITEMS.length) % REEL_ITEMS.length);
+}
+
+// Keyboard arrows when in world 4
+document.addEventListener('keydown', e => {
+  if(currentWorld !== 4) return;
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); reelNav(1); }
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); reelNav(-1); }
+});
+
+// Touch/swipe support for World 4
+(function() {
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive:true });
+  document.addEventListener('touchend', e => {
+    if(currentWorld !== 4) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 40) reelNav(dx < 0 ? 1 : -1);
+  }, { passive:true });
+})();
 
 /* ════════════════════════════════════════════════════════
    LIGHTBOX
@@ -1292,8 +1968,8 @@ window.addEventListener('resize', () => { if(currentWorld === 5) drawPulseChart(
 ════════════════════════════════════════════════════════ */
 (function init() {
   buildShelfGrid();
-  buildSoundtrack();
-  buildPhotoWall();
+  buildMusicPhases();
+  buildPhotoReel();
   updateHUD(0);
   updateDialogue(0);
   // Preload world background images so transitions are instant
@@ -1302,10 +1978,11 @@ window.addEventListener('resize', () => { if(currentWorld === 5) drawPulseChart(
     'assets/images/image_2.png',
     'assets/images/image_3.png',
     'assets/images/image_4.png',
-    'assets/images/image_9.png',
     'assets/images/image_15.png',
   ];
   bgImages.forEach(src => { const img = new Image(); img.src = src; });
+  // Preload Stitch phase backgrounds when they exist (silent if not yet present)
+  MUSIC_PHASES.forEach(p => { const img = new Image(); img.src = 'assets/images/' + p.bg; });
 })();
 </script>
 </body>
