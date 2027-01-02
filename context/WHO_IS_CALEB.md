@@ -49,7 +49,7 @@ Last updated: December 31, 2026.
 
 ## Personality
 
-- Thinks in systems. When he cares about someone he makes food schedules for them (he made a detailed May food plan for his girlfriend).
+- Thoughtful planner: when he cares about someone he makes food schedules for them (a detailed May food plan for his girlfriend).
 - Reads widely: in early 2026 was reading The Holy Spirit: An Introduction, Thinking Fast and Slow, AI Engineering, Atomic Habits simultaneously.
 - Wants to understand things at the root — May 2026: "I think I'm going back to being a computer scientist than just vibe coding projects."
 - Has a specific admiration for Apostle AJS and wanted to meet him someday.

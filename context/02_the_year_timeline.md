@@ -50,7 +50,7 @@ The two AI analyses covered different things. Neither is complete. This document
 - **19–20 Feb:** Election duty in Kano as Presiding Officer (P.O.) at Kofar Mata G.S.S. polling unit, Zango ward, Kano Municipal LGA. Wore NYSC khaki uniform. Later (October) would say this experience made him reluctant to do election duty again.
 - **22 Feb:** Went on a retreat
 - **25–28 Feb:** Working on an essay for a competition with a 28 Feb deadline
-- Reading: The Holy Spirit: An Introduction, Thinking Fast and Slow, AI Engineering, Atomic Habits, plus a book his girlfriend recommended
+- Reading: The Holy Spirit: An Introduction, Thinking Fast and Slow, AI Engineering, Atomic Habits, plus a book she recommended
 
 **Mood:** Productive, sick twice, faith-anchored, building professional presence
 
@@ -102,8 +102,8 @@ The two AI analyses covered different things. Neither is complete. This document
 
 - **2 Jun:** LGI (Local Government Inspector) was transferred
 - **8 Jun:** School exams began; he was exam officer. Also: admitted his spiritual life had declined — prayer, Word engagement, trying to figure life out alone. Wanted to return to "the secret place."
-- **8 Jun:** Told a close friend about his feelings for her. He had considered leaving his girlfriend for her. Sexual desire was involved. He recognised it had crossed boundaries. a close friend suggested stopping communication completely. He agreed to leave things until his birthday.
-- **9 Jun:** Told his girlfriend about his feelings for a close friend.
+- **8 Jun:** Confessed feelings for a close friend. He had considered leaving his girlfriend for her. He recognised it had crossed boundaries. She suggested stopping communication completely. He agreed to leave things until his birthday.
+- **9 Jun:** Told his girlfriend about the feelings.
 - **20 Jun:** Received a professional networking contact (a senior contact on LinkedIn)
 - **21 Jun:** Calculated his expected POP date as July 9 (it was actually November)
 - **25 Jun:** Weighing whether to be CDS president or secretary
@@ -172,10 +172,10 @@ The two AI analyses covered different things. Neither is complete. This document
 
 - **2 Oct:** Did his 12th and final monthly clearance
 - **9 Oct:** Taking one chess lesson a day
-- **13 Oct:** Told a close friend he was unsure about doing election duty again; uncertain where he'd be in January
+- **13 Oct:** Told the friend he was unsure about doing election duty again; uncertain where he'd be in January
 - **17 Oct:** CDS send-off picnic. Sang Da'iman (a Hausa song). The same person who arrived not speaking a word of Hausa.
 - **18 Oct:** Enjoying the CDS send-off season, looking and feeling better, slowly accepting the breakup
-- **23 Oct:** a close friend's birthday — sent extended birthday message with prayers and encouragement
+- **23 Oct:** the friend's birthday — sent extended birthday message with prayers and encouragement
 - **24–28 Oct:** Monitoring job opportunities. Got paid.
 - 161 GitHub commits — highest month of the year. Peak single days: Oct 15 (24), Oct 19 (11), Oct 21 (24), Oct 22 (28).
 
@@ -186,7 +186,7 @@ The two AI analyses covered different things. Neither is complete. This document
 ## NOVEMBER 2026 — Going home, POP day, return to Enugu
 
 - **2 Nov:** Left Kano by bus, through Abuja
-- **3 Nov, 2:15 AM:** Arrived in Enugu (told a close friend: "I have gotten to Enugu")
+- **3 Nov, 2:15 AM:** Arrived in Enugu (told the friend: "I have gotten to Enugu")
 - **3 Nov, 7:23 AM:** Already in his family's parlour. Surprised his family. Brought his solar setup.
 - **5 Nov:** On holiday in Enugu
 - **13 Nov:** Visited cousin, collected his NYSC certificate
@@ -216,7 +216,7 @@ The two AI analyses covered different things. Neither is complete. This document
 - **Leading and serving:** teaching at PPA, exam officer work, CDS PRO then president, election presiding officer
 - **Faith:** prayer, fasting, retreats, Bible reading, worship music — inconsistent but never absent
 - **Pressure:** money, electricity, devices, rejections, family expectations
-- **Love:** his girlfriend (January through September 26), a close friend (the complication), the grief and the slow acceptance
+- **Love:** his girlfriend (January through September 26), the friend (the complication), the grief and the slow acceptance
 
 ---
 

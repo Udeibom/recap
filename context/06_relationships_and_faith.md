@@ -1,6 +1,6 @@
 # Relationships and Faith — Caleb's 2026
 
-## his girlfriend ("Mine")
+## The girlfriend ("Mine")
 
 His girlfriend for most of 2026. He called her "Mine" — her contact name was "".
 
@@ -18,7 +18,7 @@ His girlfriend for most of 2026. He called her "Mine" — her contact name was "
 
 **April 28:** Created a detailed month-long food schedule for her covering May 1–31.
 
-**June 8–9:** The complication. He had developed feelings for a close friend. He told a close friend about it on June 8. He told his girlfriend on June 9. He had considered leaving his girlfriend for a close friend. He recognized it had crossed boundaries.
+**June 8–9:** The complication. He had developed feelings for a close friend. He told her about it on June 8. He told his girlfriend on June 9. He had considered leaving his girlfriend for her. He recognized it had crossed boundaries.
 
 **July 3:** Planning a possible trip together — resort, beach, games, sip-and-paint, possible destinations including Uyo and Abuja.
 
@@ -34,7 +34,7 @@ The signal data (connection proxy): Messages peaked ~6,700 in July, dropped thro
 
 ---
 
-## a close friend
+## The close friend
 
 A close friend. The complication.
 

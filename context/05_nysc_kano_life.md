@@ -40,7 +40,7 @@ He arrived feeling like he was in a foreign country. Kano is predominantly Musli
 
 ## People in Kano
 
-**a friend:** A friend in Kano. Caleb sometimes worked at his place on late coding nights. Helped a friend prepare for an interview in July.
+**A friend in Kano:** Caleb sometimes worked at his place on late coding nights. Helped him prepare for an interview in July.
 
 **CDS members:** The NEMA CDS group made Thursdays survivable. By October he genuinely didn't want to leave them.
 
